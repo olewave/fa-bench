@@ -40,11 +40,13 @@ authors' own statement, and nobody outside can check it.
 |---|---|
 | Training recipe released? | Are the code and configuration that trained the released model public, so anyone can check what data it used? |
 | Used training set for training? | Was the system trained on TIMIT's training set, or on FA-Bench's 24 Buckeye train speakers? |
-| Used dev set for training? | Was the system trained on TIMIT's 50 dev speakers, or on FA-Bench's 8 Buckeye dev speakers? |
+| Used dev set for training? | Was the system trained on the 50 TIMIT dev speakers of Kaldi's recipe, or on FA-Bench's 8 Buckeye dev speakers? |
 | Used test set for training or tuning? | Was the system trained or tuned on TIMIT's core test, or on FA-Bench's 8 Buckeye test speakers? |
 
 Tuning means choosing a checkpoint, a design or a default setting by its score.
-The dev set exists for tuning, so only the last column counts it.
+The dev set exists for tuning, so only the last column counts it. A trained
+model needs one to tune on. TIMIT ships none, so FA-Bench uses the 50 speakers
+that Kaldi's recipe sets aside.
 
 Olewave makes both FA-Bench and Olign. Olign is listed last and unranked, and
 Olewave does not disclose its training data. The phone board and both
@@ -109,7 +111,8 @@ done
 ```
 
 You get 462 training speakers from TIMIT's `TRAIN/`, and 50 dev and 24 core
-test speakers, both carved from its `TEST/`.
+test speakers, both carved from its `TEST/`. The dev list is Kaldi's, and the
+core test list is TIMIT's own.
 
 ## Check an overlap yourself
 
