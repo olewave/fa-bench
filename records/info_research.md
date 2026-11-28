@@ -64,6 +64,10 @@ history.
   | Dev set | s07 s08 s14 s22 s32 s35 s37 | | s40 |
   | Test set | s05 s10 s23 s25 s28 s31 s34 | s04 | none |
 
+  MAPS picked its epoch on s04 together with a random 5% of its pooled TIMIT
+  and Buckeye training data. That 5% comes from the speakers listed under In
+  MAPS training.
+
 - **Check it yourself.** Take the speakers the model card holds out and
   subtract them from FA-Bench's test set.
 
@@ -74,7 +78,7 @@ history.
   ```
 
   It prints the seven FA-Bench test speakers in MAPS's training data. The
-  eighth, s04, is the speaker MAPS used to pick its model.
+  eighth, s04, is the speaker MAPS held out to help pick its model.
 
   ```text
   ['s05', 's10', 's23', 's25', 's28', 's31', 's34']
@@ -82,8 +86,8 @@ history.
 
 - **Recipe.** Public, in
   [MAPS_Paper_Code](https://github.com/MasonPhonLab/MAPS_Paper_Code)
-  (`py_scripts/01-crisp_models.py` and `02-sparse_models.py`), with the timbuck
-  split stated on the model card.
+  (`py_scripts/01-crisp_models.py`), with the timbuck split stated on the model
+  card.
 - **Answers.** Recipe Yes. Training set Yes, dev set Yes, test set Yes.
 
 ### NeuFA

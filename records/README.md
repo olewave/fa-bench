@@ -59,11 +59,11 @@ authors of every Track 1 system published about the version on the leaderboard.
 These are the findings.
 
 - **Two systems trained on FA-Bench's Buckeye test speakers.** NeuFA and MAPS
-  each trained on 7 of the 8 and chose its final model or step count on the
-  eighth, so their Buckeye scores come from speakers they have heard. Neither
-  trained on TIMIT's test speakers, so their TIMIT scores are clean. Buckeye
-  ships no official split, and both chose their speakers years before FA-Bench
-  drew its own in August 2026.
+  each trained on 7 of the 8, and the eighth helped choose its final model or
+  step count, so their Buckeye scores come from speakers they have heard.
+  Neither trained on TIMIT's test speakers, so their TIMIT scores are clean.
+  Buckeye ships no official split, and both chose their speakers years before
+  FA-Bench drew its own in August 2026.
 - **Half the board cannot be checked.** For 9 of the 18 ranked systems, the
   sources do not say enough to rule out FA-Bench's test sets. Six do not itemize
   their training data. Three used TIMIT or Buckeye to build or tune the system

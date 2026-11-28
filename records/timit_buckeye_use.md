@@ -137,7 +137,7 @@ Each row quotes the source that decides its answers.
 | Charsiu | en_w2v2_fc_10ms was trained on LibriSpeech 960 h with MFA labels, and its paper's TIMIT test set "does not overlap with any of the training data" ([paper](https://arxiv.org/abs/2110.03876)) |
 | CrisperWhisper | Its word timing used "AMI IHM and TIMIT", and its alignment heads were chosen "on the timestamped timit dataset", with no part named ([model card](https://huggingface.co/nyrahealth/CrisperWhisper)) |
 | ElevenLabs-FA | No statement in the documentation ([docs](https://elevenlabs.io/docs/overview/capabilities/forced-alignment.md)) |
-| MAPS | timbuck_eng was trained on TIMIT `TRAIN/` and Buckeye, holding out speaker 4 to pick the epoch and speakers 27, 38, 39 and 40 for test ([model card](https://github.com/MasonPhonLab/MAPS/blob/main/timbuck_eng_model_card.md)). FA-Bench's test speakers s05 s10 s23 s25 s28 s31 s34 are in its training data and s04 chose its model |
+| MAPS | timbuck_eng was trained on TIMIT `TRAIN/` and Buckeye. It picked its epoch on speaker 4 plus a random 5% of that training data, and kept speakers 27, 38, 39 and 40 for test ([model card](https://github.com/MasonPhonLab/MAPS/blob/main/timbuck_eng_model_card.md)). FA-Bench's test speakers s05 s10 s23 s25 s28 s31 s34 are in its training data, and s04 helped choose its model |
 | Meta MMS-FA | 31k h in 1,130 languages, from FLEURS, Common Voice 8.0 and the MMS-lab recordings ([MMS paper](https://arxiv.org/abs/2305.13516)) |
 | Meta UnitY2 | "Mono-lingual speech corpora constructed from publicly available Internet dataset" ([Seamless paper](https://arxiv.org/abs/2312.05187), Appendix F) |
 | Montreal-FA | english_us_arpa v3.0.0 was trained on LibriSpeech, 982 h ([model page](https://mfa-models.readthedocs.io/en/latest/acoustic/English/English%20%28US%29%20ARPA%20acoustic%20model%20v3_0_0.html)) |
@@ -159,7 +159,7 @@ and WhisperX share one recipe.
 | System | Training code |
 |---|---|
 | Charsiu | [charsiu](https://github.com/lingjzhu/charsiu) `experiments/train_frame_classification.py` |
-| MAPS | [MAPS_Paper_Code](https://github.com/MasonPhonLab/MAPS_Paper_Code) `py_scripts/01-crisp_models.py` and `02-sparse_models.py` |
+| MAPS | [MAPS_Paper_Code](https://github.com/MasonPhonLab/MAPS_Paper_Code) `py_scripts/01-crisp_models.py` |
 | Montreal-FA | [mfa-models](https://github.com/MontrealCorpusTools/mfa-models) `scripts/training_models/train_acoustic_models.py` |
 | NeuFA | [NeuFA](https://github.com/thuhcsi/NeuFA) `train.py`, with the speaker split in its README |
 | NVIDIA NeMo-FA | The NeMo example script and base config named on its model card |
