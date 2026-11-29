@@ -9,6 +9,15 @@ be compared only when no such change lies between them.
 
 ### Changed
 
+- **BFA moves from 1.1.5 to 2.1.0, and its rows move with it.** 2.0.0
+  replaced BFA's acoustic models and decoder, so these are new measurements,
+  not a rescore. The `bfa` row runs CUPE-3-en, BFA's English model. A recipe
+  off the board, `evals/aligners/bfa/exps/mbfa_latin/`, runs mbfa-latin, the
+  model the `en-us` preset picks when no model is named. The
+  worker uses the 2.x API, takes the model by name, and drops the SIL and
+  noise entries 2.1.0 inserts over gaps the transcript does not cover
+  (`nonspeech: drop`; `sil` keeps them as SIL). The `bfa_on_qwen3asr`
+  recipe is unchanged, and its row is not re-run here. No other row moves.
 - Olign's dashboard moved to dashboard.olewave.com, and the sign-up links in
   the README and the Olign adapter's README point there. That README also
   names Olewave's Python client, `pip install olign`. The `olign_v1` adapter's

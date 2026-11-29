@@ -1,0 +1,16 @@
+# BFA 2.1.0 on mbfa-latin, the model the en-us preset picks by default (std
+# phoneme set, ByT5 G2P, one model for the Latin-script languages). It says
+# what a user who only sets the language gets. This recipe is off the board,
+# which keeps one row per system: CUPE-3-en, in ../../config.yaml.
+name: bfa_mbfa_latin
+adapter: bfa
+enabled: true
+modes: [A]
+granularity: [phone]
+params:
+  venv: ../../repo/env
+  preset: en-us
+  model: mbfa-latin
+  nonspeech: drop
+  python: ../../repo/env/bin/python
+  device: cuda
