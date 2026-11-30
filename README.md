@@ -267,11 +267,15 @@ label-checked boundary F1. The October 2026 snapshot was published before
   `n_boundaries` count the boundaries each average covers.
 - **F1 at 20 ms, labels checked** (`wbnd_f1_all_20ms`, `bnd_f1_all_20ms`). A
   boundary is a hit only when the units on **both** sides of it match the
-  reference and it lies within 20 ms. The two utterance edges count, against
-  silence. Every reference boundary is in the denominator, including those of
-  an utterance a system returned nothing for, so skipping hard material costs
-  recall. The `n_*_gold_all` and `n_*_hyp_all` columns hold the two
-  denominators.
+  reference and its partner lies within 20 ms. The partner is the system
+  boundary between the same two units in the label alignment, so a boundary of
+  another name never answers for it, however close. The two utterance edges
+  count, against silence. Every reference boundary is in the denominator,
+  including those of an utterance a system returned nothing for, so skipping
+  hard material costs recall. The `n_*_gold_all` and `n_*_hyp_all` columns
+  hold the two denominators. This F1 scores one shared point per boundary,
+  since TIMIT and Buckeye label continuous speech. A real pause, and a word
+  whose neighbour was misread, are the cases the word timestamp F1 covers.
 - **WER and PER** add up the units a system relabelled, dropped or invented,
   over the number of reference units. A system that skips hard units to
   flatter its MAE pays for them here.

@@ -267,6 +267,8 @@ def rebuilt(inputs, checked, tmp_path_factory):
                                        "subset": subset} if c == corpus
                                       else {"enabled": False}) for c in corpora}},
             "conditions": {"noise_types": [], "snr_db": [], "include_clean": True},
+            # October 2026 paired the gated boundary times closest first.
+            "scoring": {"boundary_pairing": "time"},
             "aligners": [dict(yaml.safe_load((idx[n][1] / "config.yaml").read_text()),
                               enabled=True) for n in sorted(names)],
             "paths": {"results_dir": str(tree / "summary" / kind / "en" / corpus
