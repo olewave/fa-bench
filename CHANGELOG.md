@@ -27,7 +27,9 @@ be compared only when no such change lies between them.
   worker uses the 2.x API, takes the model by name, and drops the SIL and
   noise entries 2.1.0 inserts over gaps the transcript does not cover
   (`nonspeech: drop`; `sil` keeps them as SIL). The `bfa_on_qwen3asr`
-  recipe is unchanged, and its row is not re-run here. No other row moves.
+  recipe names the same model and setting, so BFA's row on recognized
+  words is 2.1.0 too, measured again on the same Qwen3-ASR words. No other
+  row moves.
 - Olign's dashboard moved to dashboard.olewave.com, and the sign-up links in
   the README and the Olign adapter's README point there. That README also
   names Olewave's Python client, `pip install olign`. The `olign_v1` adapter's
