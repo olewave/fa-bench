@@ -13,7 +13,7 @@ as checked in November 2026.
 
 | System | Training recipe released? | Used training set for training? | Used dev set for training? | Used test set for training or tuning? |
 |---|---|---|---|---|
-| BFA | No | ✅ No\* | ✅ No\* | 🟨 Not disclosed |
+| BFA | No | ✅ No\* | ✅ No\* | 🟧 Yes |
 | Charsiu | Yes | ✅ No | ✅ No | ✅ No |
 | CrisperWhisper | No | 🟨 Not disclosed | 🟨 Not disclosed | 🟨 Not disclosed |
 | ElevenLabs-FA | No | 🟨 Not disclosed | 🟨 Not disclosed | 🟨 Not disclosed |
@@ -136,7 +136,7 @@ Each row quotes the source that decides its answers.
 
 | System | Why |
 |---|---|
-| BFA | Its phone model CUPE was trained on LibriSpeech 960 h ([card](https://huggingface.co/Tabahi/CUPE-2i)), but the default `boundary_softness=3` was chosen "because at 3 it performs the best on TIMIT and buckeye dataset" ([CHANGELOG](https://github.com/tabahi/bournemouth-forced-aligner/blob/main/CHANGELOG.md)), with no part named |
+| BFA | BFA 2.1.0's model CUPE-3-en was trained on LibriSpeech's 500 h set, from a warm start that began on MLS ([card](https://huggingface.co/Tabahi/CUPE-3-en)). Its author reports that the decoder settings were tuned on 1,000 TIMIT utterances, 22 of them from core test, and on 10 Buckeye interviews, 4 of them from test speakers, and that the onset bonus was chosen on all of Buckeye ([PR #37](https://github.com/olewave/fa-bench/pull/37)) |
 | Charsiu | en_w2v2_fc_10ms was trained on LibriSpeech 960 h with MFA labels, and its paper's TIMIT test set "does not overlap with any of the training data" ([paper](https://arxiv.org/abs/2110.03876)) |
 | CrisperWhisper | Its word timing used "AMI IHM and TIMIT", and its alignment heads were chosen "on the timestamped timit dataset", with no part named ([model card](https://huggingface.co/nyrahealth/CrisperWhisper)) |
 | ElevenLabs-FA | No statement in the documentation ([docs](https://elevenlabs.io/docs/overview/capabilities/forced-alignment.md)) |

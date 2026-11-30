@@ -37,10 +37,11 @@ score. Only the test question counts it, because the dev set exists for tuning.
 
 ## The systems that used the test speakers
 
-Buckeye ships no official split, and FA-Bench drew its own in August 2026. Both
-systems below chose their Buckeye speakers before that, NeuFA in its 2022 recipe
+Buckeye ships no official split, and FA-Bench drew its own in August 2026.
+MAPS and NeuFA chose their Buckeye speakers before that, NeuFA in its 2022 recipe
 and MAPS in 2023, so their overlap with FA-Bench's test speakers comes from
-history.
+history. BFA's author named the test files the tuning used, in the pull request
+that brought BFA 2.1.0 to the board.
 
 ### MAPS (timbuck_eng)
 
@@ -118,23 +119,29 @@ history.
 - **Answers.** Recipe Yes (`train.py`). Training set Yes, dev set Yes, test set
   Yes.
 
-## The systems that used TIMIT or Buckeye without naming the part
+### BFA (bournemouth-forced-aligner 2.1.0, CUPE-3-en)
 
-### BFA (bournemouth-forced-aligner 1.1.5, CUPE-2i en_libri1000)
-
-- **Training.** The CUPE model card lists LibriSpeech's 960 hours, from its
-  "train-100, train-360, and train-500 splits"
-  ([card](https://huggingface.co/Tabahi/CUPE-2i)).
-- **Tuning.** The 1.1.5 CHANGELOG entry says "Default `boundary_softness=3` is
-  changed from 7 to 3 because at 3 it performs the best on TIMIT and buckeye
-  dataset"
+- **Training.** The CUPE-3-en model card lists LibriSpeech's `libri_500h`,
+  about 497 hours, for one epoch from a warm start, in a chain that began on
+  MLS in seven languages ([card](https://huggingface.co/Tabahi/CUPE-3-en)).
+  Its author says the 400 TIMIT clips BFA uses as a probe were never trained
+  on ([PR #37](https://github.com/olewave/fa-bench/pull/37)).
+- **Tuning.** By the author's account in the same pull request, the decoder
+  sweeps used 1,000 TIMIT utterances, 22 of them in core test, and 10 Buckeye
+  interviews, 4 of them from the test speakers s04, s05, s10 and s25. The onset
+  bonus was chosen on all of Buckeye, which holds all eight test speakers. The
+  author answers the test question directly, "Yes, for tuning, on both corpora".
+- **Recipe.** The pull request names the data and the warm-start chain. It does
+  not say where the code that trained CUPE-3-en is, and FA-Bench has asked. The
+  answer stays No until that code is public.
+- **Answers.** Recipe No. Training set No\*, dev set No\*, test set Yes.
+- **The version before.** BFA 1.1.5 read Not disclosed on the test question.
+  Its CHANGELOG says the default `boundary_softness=3` was chosen "because at 3
+  it performs the best on TIMIT and buckeye dataset", with no part named
   ([CHANGELOG](https://github.com/tabahi/bournemouth-forced-aligner/blob/main/CHANGELOG.md)).
-  FA-Bench runs 1.1.5 with that default. The entry does not say which part of
-  either corpus.
-- **Recipe.** Not public. Neither the aligner's repository nor CUPE's holds
-  training code.
-- **Answers.** Recipe No. Training set No\*, dev set No\*, test set Not
-  disclosed.
+  The recognized-words boards still show 1.1.5, so its answers stay there.
+
+## The systems that used TIMIT or Buckeye without naming the part
 
 ### CrisperWhisper (nyrahealth/CrisperWhisper 1.0)
 

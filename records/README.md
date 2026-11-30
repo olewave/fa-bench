@@ -64,10 +64,13 @@ These are the findings.
   Neither trained on TIMIT's test speakers, so their TIMIT scores are clean.
   Buckeye ships no official split, and both chose their speakers years before
   FA-Bench drew its own in August 2026.
-- **Half the board cannot be checked.** For 9 of the 18 ranked systems, the
-  sources do not say enough to rule out FA-Bench's test sets. Six do not itemize
-  their training data. Three used TIMIT or Buckeye to build or tune the system
-  without naming which part. These are nyra-FA, BFA and CrisperWhisper.
+- **One system tuned on FA-Bench's test sets.** BFA's author reports that its
+  decoder settings were chosen on TIMIT and Buckeye sets that include core test
+  files and test speakers. Its model trained on LibriSpeech, from a start on MLS.
+- **Almost half the board cannot be checked.** For 8 of the 18 ranked systems,
+  the sources do not say enough to rule out FA-Bench's test sets. Six do not
+  itemize their training data. Two used TIMIT or Buckeye to build or tune the
+  system without naming which part. These are nyra-FA and CrisperWhisper.
 - **Seven systems are clean on all three questions.** Montreal-FA, Charsiu,
   WhisperX, TorchAudio and NVIDIA NeMo-FA publish the recipe that shows it.
   Zyphra FuseAlign and Meta MMS-FA state it without a public recipe.
