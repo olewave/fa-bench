@@ -139,7 +139,7 @@ that brought BFA 2.1.0 to the board.
   Its CHANGELOG says the default `boundary_softness=3` was chosen "because at 3
   it performs the best on TIMIT and buckeye dataset", with no part named
   ([CHANGELOG](https://github.com/tabahi/bournemouth-forced-aligner/blob/main/CHANGELOG.md)).
-  The recognized-words boards still show 1.1.5, so its answers stay there.
+  No board shows 1.1.5 any more. The recognized-words boards run 2.1.0 too.
 
 ## The systems that used TIMIT or Buckeye without naming the part
 
