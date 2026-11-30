@@ -1,10 +1,13 @@
 # BFA aligner
 
-Bournemouth Forced Aligner, a neural aligner (CUPE + CTC). It is text-driven,
-through espeak G2P to IPA phones, and it is one of the MFA-2026 paper's Table
-5 baselines.
+Bournemouth Forced Aligner, a neural aligner. From 2.0.0 it runs CUPE-3 / mbfa
+acoustic models at 5 ms frames with a segmental Viterbi decoder; 1.x was
+CUPE-2 + CTC. It is text-driven and phonemizes the transcript itself, with
+espeak-ng for the ph66 models and a ByT5 G2P for the std ones. It is one of
+the MFA-2026 paper's Table 5 baselines.
 
 - **Modes.** A. **Granularity.** Word and phone. **Confidence.** Yes.
+- **Version.** 2.1.0, pinned in `evals/aligners/bfa/download_and_install.sh`.
 
 ## Install
 
@@ -20,7 +23,17 @@ evals/aligners/bfa/download_and_install.sh   # its own environment, pinned
   enabled: true
   modes: [A]
   granularity: [word, phone]
-  params: { preset: en-us, device: cuda }
+  params: { preset: en-us, model: CUPE-3-en, nonspeech: drop, device: cuda }
 ```
 
-Phones are IPA, so the normalization source is `ipa`.
+- `model` is a BFA model name. `CUPE-3-en` is the English-only ph66 model and
+  the board row. Leaving it out takes the preset's model, which for `en-us` is
+  `mbfa-latin` (std set). `evals/aligners/bfa/exps/mbfa_latin/` runs that one
+  as `bfa_mbfa_latin`, off the board.
+- `nonspeech` handles the entries 2.1.0 inserts over gaps the transcript does
+  not cover (clip edges, pauses between words), labelled `SIL` or `noise` and
+  marked `inserted: true`. `drop` (default) removes them; `sil` keeps them,
+  all as `SIL`.
+
+Phones are IPA, so the normalization source is `ipa`. The `-` that espeak
+emits between words is deleted by that table.

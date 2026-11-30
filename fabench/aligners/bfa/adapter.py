@@ -3,9 +3,11 @@
 
 """BFA — Bournemouth Forced Aligner (Rehman et al. 2025, arXiv:2509.23147).
 
-Neural CUPE + CTC aligner: given a transcript it phonemizes with espeak and
-places per-phone onset/offset boundaries with confidence (and word timings).
-Phone labels are eSpeak IPA -> canonical via the `ipa` normalization source.
+Neural aligner (2.x: CUPE-3 / mbfa acoustic models at 5 ms frames and a
+segmental Viterbi decoder): given a transcript it phonemizes it (espeak-ng for
+ph66 models, a ByT5 G2P for std ones) and places per-phone onset/offset
+boundaries with confidence (and word timings). Phone labels are IPA ->
+canonical via the `ipa` normalization source.
 
 Mode A (from text) only: BFA drives itself from the transcript's G2P.
 
@@ -24,9 +26,10 @@ class BFA(SubprocessAligner):
     source = "ipa"
     emits_confidence = True
     granularity = ("word", "phone")
-    default_model = "en-us"          # BFA calls it a preset
+    default_model = "-"              # "-" = the model the preset picks
 
     def _extra_argv(self) -> list[str]:
-        """worker.py <jobs> <preset> <preset> <device>."""
+        """worker.py <jobs> <model|-> <preset> <device> <nonspeech>."""
         return [str(self.params.get("preset", "en-us")),
-                str(self.params.get("device", "cuda"))]
+                str(self.params.get("device", "cuda")),
+                str(self.params.get("nonspeech", "drop"))]

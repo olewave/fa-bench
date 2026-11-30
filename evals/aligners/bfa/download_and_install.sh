@@ -5,6 +5,8 @@
 # BFA -- self-contained under evals/bfa/repo/
 #   repo/env/   venv; pip package `bournemouth-forced-aligner`,
 #               imports as `bournemouth_aligner`. Models auto-download from HF.
+#               The [ph66] extra brings phonemizer, which CUPE-3-en (ph66,
+#               espeak-ng G2P) needs; the std/mbfa models use a vendored G2P.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 REPO=$HERE/repo; mkdir -p "$REPO"
@@ -14,8 +16,8 @@ REPO=$HERE/repo; mkdir -p "$REPO"
 # table in results/README.md). Bumping it is a deliberate act: change the
 # pin, re-run the sweep, regenerate provenance -- never let a fresh install
 # silently measure a different release.
-"$REPO/env/bin/pip" install -q bournemouth-forced-aligner==1.1.5
-# torch arrives TRANSITIVELY here and resolves to 2.13.0+cu130 from PyPI,
+"$REPO/env/bin/pip" install -q "bournemouth-forced-aligner[ph66]==2.1.0"
+# torch arrives TRANSITIVELY here and resolves to a cu13x build from PyPI,
 # which does not work against this box's CUDA 12.9 driver --
 # torch.cuda.is_available() returns False and the aligner silently runs on
 # CPU. Re-pin it to the cu128 index afterwards; measured 2.8.0+cu128 gives
@@ -30,5 +32,5 @@ REPO=$HERE/repo; mkdir -p "$REPO"
 "$REPO/env/bin/pip" install -q --force-reinstall --index-url https://download.pytorch.org/whl/cu128 \
     torch==2.8.0 torchaudio==2.8.0
 "$REPO/env/bin/python" -c "
-from bournemouth_aligner import PhonemeTimestampAligner
+from bournemouth_aligner import BFA
 import bournemouth_aligner as m; print('  bournemouth_aligner', getattr(m,'__version__','?'))"

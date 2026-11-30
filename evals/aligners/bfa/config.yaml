@@ -1,4 +1,5 @@
-# BFA -- Bournemouth Forced Aligner (CUPE + CTC). Models auto-download from HF.
+# BFA -- Bournemouth Forced Aligner 2.1.0 on CUPE-3-en (ph66, espeak-ng G2P,
+# segmental Viterbi). Models auto-download from HF.
 name: bfa
 adapter: bfa
 enabled: true
@@ -10,5 +11,15 @@ params:
   # worker runs there instead of importing torch from the shared .venv.
   venv: repo/env
   preset: en-us
+  # The en-us preset alone picks mbfa-latin (std set); CUPE-3-en is BFA's
+  # English-only model. exps/mbfa_latin/ runs the preset's default.
+  model: CUPE-3-en
+  # 2.1.0's inserted SIL/noise gap fill: drop | sil. See worker.py.
+  # Compared on the clean dev lists only, phone MAE ms / PER % / phone F1:
+  #   TIMIT dev    drop 19.2 / 34.3 / 0.352   sil 20.1 / 28.8 / 0.422
+  #   Buckeye dev  drop 24.8 / 30.6 / 0.435   sil 24.7 / 36.6 / 0.405
+  # The lists disagree on PER and F1, and the word scores are equal. drop is
+  # the author's choice. BFA's own evaluation does not score these entries.
+  nonspeech: drop
   python: repo/env/bin/python
   device: cuda

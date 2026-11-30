@@ -2,17 +2,29 @@
 # Copyright 2026 Olewave, LLC
 # SPDX-License-Identifier: Apache-2.0
 
-"""BFA (Bournemouth Forced Aligner) in its OWN interpreter.
+"""BFA (Bournemouth Forced Aligner) 2.x in its OWN interpreter.
 
 Protocol (fabench/aligners/subprocess_aligner.py):
 
     in : {"item_id":…, "audio_path":…, "transcript":…}
     out: {"item_id":…, "words":[[t,s,e,conf],…], "phones":[[t,s,e,conf],…]}
 
-Mode A only: BFA is text-driven, phonemizing the transcript with espeak itself,
-so there is no phone_seq to supply. Phone labels are eSpeak IPA -- the adapter
-declares `source = "ipa"` so the scorer canonicalizes them through the right
-table.
+    argv: worker.py <jobs> <model|-> <preset> <device> [<nonspeech>]
+
+Mode A only: BFA is text-driven and phonemizes the transcript itself (espeak-ng
+for the ph66 models such as CUPE-3-en, a ByT5 G2P for the std/mbfa models), so
+there is no phone_seq to supply. Phone labels are IPA -- the adapter declares
+`source = "ipa"` so the scorer canonicalizes them through that table.
+
+`model` is a BFA model name (CUPE-3-en, mbfa-latin, ...); "-" takes the one the
+preset picks. 2.x defaults the en-us preset to the std set on mbfa-latin.
+
+`nonspeech` decides what happens to the entries 2.1.0 adds to cover gaps the
+text does not (clip edges, pauses between words). They are marked
+`inserted: true`, belong to no word and are labelled SIL or noise from the
+audio's energy. "drop" (default) removes them, leaving every phone of the
+transcript plus the SIL the transcript's punctuation asked for, as 2.0 gave.
+"sil" keeps them, all labelled SIL. BFA's own evaluation scores neither kind.
 
 The model is loaded ONCE for the batch.
 """
@@ -41,11 +53,15 @@ def load_resample(path: str, target_sr: int):
 
 def main(argv: list[str]) -> int:
     jobs_path = argv[0]
+    model = argv[1] if len(argv) > 1 and argv[1] not in ("-", "") else None
     preset = argv[2] if len(argv) > 2 and argv[2] != "-" else "en-us"
     device = argv[3] if len(argv) > 3 else "cuda"
+    nonspeech = argv[4] if len(argv) > 4 else "drop"
+    if nonspeech not in ("drop", "sil"):
+        raise SystemExit(f"bfa worker: nonspeech must be drop or sil, got {nonspeech!r}")
 
     import torch
-    from bournemouth_aligner import PhonemeTimestampAligner
+    from bournemouth_aligner import BFA
 
     # `device.startswith` and NOT `device == "cuda"`. The cell runners pin a
     # card by passing "cuda:0" with CUDA_VISIBLE_DEVICES set, and an exact
@@ -54,7 +70,8 @@ def main(argv: list[str]) -> int:
     # cells took 90 minutes on 32 cores while three Blackwells sat at 0%.
     device = device if (device.startswith("cuda")
                         and torch.cuda.is_available()) else "cpu"
-    al = PhonemeTimestampAligner(preset=preset, device=device)
+    # warn_level=0: BFA prints nothing, so stdout carries only the records.
+    al = BFA(preset=preset, model_name=model, device=device, warn_level=0)
     sr = al.sample_rate
 
     with open(jobs_path) as f:
@@ -73,6 +90,10 @@ def main(argv: list[str]) -> int:
                 for seg in out.get("segments", []):
                     for p in seg.get("phoneme_ts", []):
                         lab = p.get("ipa_label", p.get("phoneme_label", ""))
+                        if p.get("inserted"):
+                            if nonspeech == "drop":
+                                continue
+                            lab = "SIL"
                         s = min(max(p["start_ms"] / 1000.0, 0.0), dur)
                         e = min(max(p["end_ms"] / 1000.0, s), dur)
                         phones.append([lab, s, e, p.get("confidence")])
