@@ -27,5 +27,9 @@ class Rumblex(SubprocessAligner):
     default_model = "Reson8/Rumble-2-Flash"
 
     def _extra_argv(self) -> list[str]:
-        """worker.py <jobs> <model> <device>."""
-        return [str(self.params.get("device", "cuda"))]
+        """worker.py <jobs> <model> <device> [revision]."""
+        argv = [str(self.params.get("device", "cuda"))]
+        revision = self.params.get("revision")
+        if revision:
+            argv.append(str(revision))
+        return argv
