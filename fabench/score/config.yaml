@@ -27,3 +27,10 @@ manner_match: true
 # label in either mechanism. Retained here, off by default, as a documented
 # "what our best independent guess got vs. the real mechanism" comparison.
 exclude_silence_boundaries: false
+
+# How the label-checked boundary F1 pairs a reference boundary with a system
+# one. "partner" judges it against its partner alone, the system boundary
+# between the same two units in the label alignment, with the TA_TOL_S float
+# guard. "time" pairs the gated times closest first with no guard, the rule of
+# every snapshot up to October 2026, kept so those can be rebuilt.
+boundary_pairing: partner

@@ -97,3 +97,46 @@ def test_word_tier_substitution_is_charged():
                Interval("tree", 0.2, 0.3), Interval("four", 0.3, 0.4)])
     us = score_pair(gold, hyp, condition="c", aligner="a", mode="A")
     assert us.wbnd_all == {"n_gold": 5, "n_hyp": 5, "hits": 3}
+
+
+def test_a_boundary_is_judged_against_its_own_partner():
+    """A B C with B 25 ms long, the system 15 ms late on both edges of B. Each
+    inner boundary is 15 ms from its partner, so all four are hits. Closest
+    first paired the reference B|C at 25 ms with the system A|B at 15 ms and
+    stranded the other two, one hit lost (issue #36)."""
+    gold = ivs([("a", -0.1, 0.0), ("b", 0.0, 0.025), ("c", 0.025, 0.1)])
+    hyp = ivs([("a", -0.1, 0.015), ("b", 0.015, 0.040), ("c", 0.040, 0.1)])
+    assert _all(gold, hyp) == {"n_gold": 4, "n_hyp": 4, "hits": 4}
+    assert _all(gold, hyp, pairing="time")["hits"] == 3
+
+
+def test_a_boundary_of_another_name_never_answers():
+    """A B C with B 60 ms long, the system 40 ms late on both edges of B. Both
+    inner boundaries miss their partners, so only the two edges are hits.
+    Closest first credited the reference B|C at 60 ms against the system A|B
+    at 40 ms, a hit the labels do not allow."""
+    gold = ivs([("a", -0.1, 0.0), ("b", 0.0, 0.060), ("c", 0.060, 0.2)])
+    hyp = ivs([("a", -0.1, 0.040), ("b", 0.040, 0.100), ("c", 0.100, 0.2)])
+    assert _all(gold, hyp) == {"n_gold": 4, "n_hyp": 4, "hits": 2}
+    assert _all(gold, hyp, pairing="time")["hits"] == 3
+
+
+def test_an_error_of_exactly_20_ms_is_a_hit():
+    """0.13 - 0.11 is 0.020000000000000004 in floats. The TA_TOL_S guard
+    counts it within 20 ms, as the word timestamp F1 already does."""
+    gold = ivs([("a", 0.0, 0.11), ("b", 0.11, 0.5)])
+    hyp = ivs([("a", 0.0, 0.13), ("b", 0.13, 0.5)])
+    assert _all(gold, hyp)["hits"] == 3
+    assert _all(gold, hyp, pairing="time")["hits"] == 2
+
+
+def test_phone_partners_come_from_the_phone_alignment():
+    """The phone tier takes its partners from unit_pairs. A short phone with a
+    steady 15 ms lag scores every boundary, as on the word tier."""
+    gold = ivs([("w", -0.1, 0.1)])
+    gph = ivs([("a", -0.1, 0.0), ("b", 0.0, 0.025), ("c", 0.025, 0.1)])
+    hph = ivs([("a", -0.1, 0.015), ("b", 0.015, 0.040), ("c", 0.040, 0.1)])
+    pm = [(0, 0), (1, 1), (2, 2)]
+    r = _all(gold, gold, gph, hph, gold_unit_matched={0, 1, 2},
+             hyp_unit_matched={0, 1, 2}, unit_pairs=pm)
+    assert r == {"n_gold": 4, "n_hyp": 4, "hits": 4}

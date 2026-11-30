@@ -9,6 +9,16 @@ be compared only when no such change lies between them.
 
 ### Changed
 
+- **The label-checked boundary F1 judges each boundary against its partner,
+  and the boundary F1 of every row moves.** `wbnd_f1_all_20ms` and
+  `bnd_f1_all_20ms` used to pair the boundaries that passed the label check by
+  time alone, closest first. That lost a hit when a short unit met a steady
+  lag, and it credited a boundary against one of another name (issue #36). A
+  reference boundary now counts only against the system boundary between the
+  same two units, and an error of exactly 20 ms counts as a hit. A row can
+  move either way. `scoring.boundary_pairing: time` restores the old rule, and
+  `tests/repro` pins it to rebuild the October 2026 snapshot. The word
+  timestamp F1, which ranks the word board, does not move.
 - **BFA moves from 1.1.5 to 2.1.0, and its rows move with it.** 2.0.0
   replaced BFA's acoustic models and decoder, so these are new measurements,
   not a rescore. The `bfa` row runs CUPE-3-en, BFA's English model. A recipe

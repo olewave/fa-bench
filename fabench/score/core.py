@@ -145,6 +145,7 @@ def score_pair(
     matcher: str = "levenshtein",
     matcher_lambda: float = 2.0,
     exclude_silence_boundaries: bool = False,
+    boundary_pairing: str = "partner",
     boundary_unit: str = "phone",
     input_tokens: list[str] | None = None,
     extras: Sequence[Callable[[UttScore, SimpleNamespace], None]] = (),
@@ -308,7 +309,8 @@ def score_pair(
                 _cgw, _chw, _c_wmatched, gold_ivs, hyp_ivs,
                 gold_matched=_c_gold_matched,
                 gold_unit_matched={gi for gi, _ in matched},
-                hyp_unit_matched={hj for _, hj in matched})
+                hyp_unit_matched={hj for _, hj in matched},
+                unit_pairs=matched, pairing=boundary_pairing)
         phone = SimpleNamespace(gold_ivs=gold_ivs, hyp_ivs=hyp_ivs, aln=aln,
                                 matched=matched, bmatched=bmatched, manner_fn=manner_fn)
 
@@ -329,7 +331,7 @@ def score_pair(
         if _gwl:
             us.wbnd_all = _wseg.f1_all(
                 _gwl, _hwl, _waln.matched(_gll, _hll),
-                gold_matched=_c_gold_matched)
+                gold_matched=_c_gold_matched, pairing=boundary_pairing)
         from fabench.score.matched import edit_counts
 
         # Silence pseudo-words are NOT recognition units. Charsiu and MAPS emit
