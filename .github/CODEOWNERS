@@ -1,0 +1,4 @@
+# Olewave is asked to review any pull request that changes the training-data rules
+# or the checker behind them (docs/rules/data_use.md).
+/tools/check_data_use.py @weiwchu
+/docs/rules/ @weiwchu

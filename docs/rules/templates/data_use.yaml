@@ -1,0 +1,55 @@
+# The maker's statement of training and tuning data for one leaderboard row.
+# Copy this file into the row's folder as data_use.yaml, fill in every field,
+# and send it in the pull request that adds or updates the row. The row's folder
+# is evals/aligners/<system>/ on Track 1 or evals/timestamp_asrs/<system>/ on
+# Track 2. docs/rules/data_use.md says what each question means. CI checks the
+# file with tools/check_data_use.py, which you can also run before you push.
+
+system: ""          # the name on the board, e.g. BFA
+version: ""         # the exact version the row runs, in quotes, e.g. "2.1.0"
+maker: ""           # the organization or people who built the system
+filled_by: ""       # your name and GitHub login, e.g. "Ada Lovelace (@ada)"
+date: ""            # YYYY-MM-DD
+
+# Every public source the answers rely on, under a short name of your choice.
+# Write "this file" when no public source exists yet.
+sources:
+  model_card: ""    # e.g. https://huggingface.co/<org>/<model>
+
+# One entry per FA-Bench dataset the row is scored on, named by its folder under
+# datasets/languages/. Answer every dataset of each language the row runs in,
+# so an English row answers en/timit and en/buckeye, and a Japanese-only row
+# answers only the ja/... datasets. Each question gets one answer, "yes", "no"
+# or "not disclosed".
+#   train          Was the train split used for training? That is allowed.
+#   dev            Was the dev split used for training? Tuning on dev is allowed.
+#   test_training  Was the test split used for training?
+#   test_tuning    Did a score or an output on the test split help choose
+#                  anything in the release?
+# Every "yes" and "no" names a source from the list above. A "yes" also says
+# which files, e.g. files: "all of core_test.list". Add note: "..." for anything
+# a reader needs.
+# A dataset you never used at all takes one line for all four questions, with a
+# source that lists your training data, e.g.
+#   en/buckeye: {answer: "no", source: model_card}
+datasets:
+  en/timit:
+    train:         {answer: "", source: ""}
+    dev:           {answer: "", source: ""}
+    test_training: {answer: "", source: ""}
+    test_tuning:   {answer: "", source: ""}
+  en/buckeye:
+    train:         {answer: "", source: ""}
+    dev:           {answer: "", source: ""}
+    test_training: {answer: "", source: ""}
+    test_tuning:   {answer: "", source: ""}
+
+# Every setting chosen by a score, with the data the score came from. Keep the
+# list empty when no setting was chosen that way. For example,
+#   - {setting: beam width, value: "10", chosen_on: [en/timit/dev, en/buckeye/dev],
+#      score: word boundary F1 at 20 ms, source: model_card}
+settings_chosen: []
+
+statement: >-
+  To the best of my knowledge these answers are true for the version above.
+  I will update this file when a new version changes them.
