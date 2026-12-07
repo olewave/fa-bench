@@ -4,7 +4,12 @@
 
 """nyra forced aligner batch worker. Runs in evals/aligners/nyra_fa/venv.
 
-argv: jobs.jsonl  model  device
+argv: jobs.jsonl  model  device  [language]  [denoise]
+
+`model` is the multilingual repository of package 0.3, where `language` picks
+the model folder, or else a model of its own, such as the first English one,
+`nyralabs/nyra_forced_aligner_en`, or a local directory. `denoise` is `1` for
+the nyra_fa_robust row, which runs the voice isolator on the audio first.
 
 The model card asks for fillers as bracketed upper-case tags, so "um" and
 "uh" are sent as [UM] and [UH]. The aligner returns one entry per token it
@@ -18,12 +23,20 @@ import sys
 from nyra_align import Aligner
 
 FILLERS = {"um": "[UM]", "uh": "[UH]"}
+MULTILINGUAL = "nyralabs/nyra_forced_aligner_multilingual"
+
+
+def load(model: str, device: str | None, language: str, denoise: bool) -> Aligner:
+    """The multilingual repository is the package's default, found by language."""
+    return Aligner(None if model == MULTILINGUAL else model, language=language,
+                   device=device, denoise=denoise)
 
 
 def main() -> int:
     with open(sys.argv[1]) as f:
         jobs = [json.loads(l) for l in f if l.strip()]
-    aligner = Aligner(sys.argv[2], device=sys.argv[3] if len(sys.argv) > 3 else None)
+    arg = dict(enumerate(sys.argv))
+    aligner = load(sys.argv[2], arg.get(3), arg.get(4, "en"), arg.get(5, "0") == "1")
     out = sys.stdout
     for j in jobs:
         try:

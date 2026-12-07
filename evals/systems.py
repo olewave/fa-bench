@@ -137,7 +137,10 @@ DISPLAY = {
     "mfa2": "MFA 2.0",
     "neufa": "NeuFA",
     "pocketsphinx": "PocketSphinx",
+    # One model, without and with its voice isolator on the audio. The pair is
+    # named by that difference.
     "nyra_fa": "nyra-FA",
+    "nyra_fa_robust": "nyra-FA robust",
     "fusealign_hub": "FuseAlign",
     # Only the shipped configurations are named. Describing an internal variant
     # here would disclose the axes of a system whose design is not published.
@@ -232,7 +235,8 @@ FAMILY = {
     "mfa": "hmm",               # Kaldi GMM-HMM + SAT/fMLLR/LDA
     "mfa2": "hmm",
     "pocketsphinx": "hmm",       # Sphinx PTM GMM-HMM, no speaker adaptation
-    "nyra_fa": "hmm",            # WavLM features under a triphone GMM-HMM
+    "nyra_fa": "hmm",            # XLS-R features under a triphone GMM-HMM
+    "nyra_fa_robust": "hmm",     # the same, behind a voice isolator
     "fusealign_hub": "attention",  # joint audio/text transformer, start/end per word
     "olign": "proprietary",
     "olign_v1": "proprietary",

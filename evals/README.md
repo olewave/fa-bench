@@ -302,7 +302,7 @@ pass on an environment you built.
 | `mms_fa` | torchaudio, BSD-2-Clause | torchaudio MMS_FA, CC BY-NC 4.0 | noncommercial weights |
 | `nemo_fa` | NVIDIA NeMo, Apache-2.0 | stt_en_conformer_ctc_large and stt_en_fastconformer_hybrid_large_pc, CC BY 4.0 | attribution |
 | `neufa` | thuhcsi/NeuFA, no licence | the authors' checkpoint, unreleased | no upstream licence, and its G2P uses sequitur-g2p, GPL-2.0-only |
-| `nyra_fa` | nyra-forced-aligner, MIT | nyralabs/nyra_forced_aligner_en, nyra health Non-Commercial Research License | noncommercial weights |
+| `nyra_fa`, `nyra_fa_robust` | nyra-forced-aligner, MIT | nyralabs/nyra_forced_aligner_multilingual, nyra health Non-Commercial Research License. The voice isolator behind `nyra_fa_robust` is Inworld's, Apache-2.0 | noncommercial weights |
 | `pocketsphinx` | cmusphinx/pocketsphinx, BSD-style | the bundled en-us model and CMUdict, BSD-style | none |
 | `qwen3_fa` | qwen-asr, Apache-2.0 | Qwen/Qwen3-ForcedAligner-0.6B, Apache-2.0 | none |
 | `rumblex` | rumblex, Apache-2.0 | Reson8/Rumble-2-Flash, Apache-2.0 | none |

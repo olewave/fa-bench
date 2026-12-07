@@ -7,7 +7,21 @@ be compared only when no such change lies between them.
 
 ## [Unreleased]
 
+### Added
+
+- `nyra_fa_robust`, the nyra forced aligner behind its voice isolator, as a
+  Track 1 row on the word tier. It is `nyra_fa` with `denoise: true`: the
+  isolator cleans the audio before the model sees it, and the times refer to
+  the audio as given. Recipe `evals/aligners/nyra_fa/exps/robust/`.
+
 ### Changed
+
+- **The `nyra_fa` row runs package 0.3.2 on the multilingual model, and its
+  numbers move.** `nyralabs/nyra_forced_aligner_multilingual` puts one shared
+  XLS-R encoder under a model folder per language, 16 languages in all, where
+  the first model was English on WavLM-large. FA-Bench runs its English
+  model. The recipe no longer needs a system `espeak-ng`. `params.model`
+  still takes `nyralabs/nyra_forced_aligner_en` to run the first model.
 
 - **The label-checked boundary F1 judges each boundary against its partner,
   and the boundary F1 of every row moves.** `wbnd_f1_all_20ms` and

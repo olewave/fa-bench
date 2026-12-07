@@ -1,0 +1,29 @@
+# nyra forced aligner with its voice isolator -- THE SAME MODEL, CLEANED AUDIO.
+#
+# nyra_fa and nyra_fa_robust run one model on the same words. This row sets
+# `denoise: true`, the package's `Aligner(denoise=True)`: the Inworld voice
+# isolator (Apache-2.0, weights in the model repository) removes noise and
+# reverberation from the audio before the features are extracted. The times
+# still refer to the audio as given.
+#
+# The pair answers one question, what the isolator buys under noise and what it
+# costs on clean audio. Its maker's own numbers say little changes on clean
+# audio and the gain grows as the signal-to-noise ratio falls, so the noisy
+# cells are where the two rows should part.
+#
+# The isolator runs on a CUDA GPU only, and about ten times slower than the
+# aligner alone. It shares nyra_fa's interpreter and worker.
+name: nyra_fa_robust
+adapter: nyra_fa
+enabled: true
+modes: [A]
+granularity: [word]
+emits_confidence: true
+params:
+  venv: evals/aligners/nyra_fa/venv
+  worker: evals/aligners/nyra_fa/worker.py
+  model: nyralabs/nyra_forced_aligner_multilingual
+  language: en
+  denoise: true
+  device: cuda
+  timeout_s: null

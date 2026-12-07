@@ -1,5 +1,14 @@
 # nyra forced aligner, from nyra labs. Word times with a confidence per word.
-# Word tier only, since FA-Bench has no mapping for its phone set yet. https://huggingface.co/nyralabs/nyra_forced_aligner_en
+# Word tier only, since FA-Bench has no mapping for its phone set yet.
+# https://huggingface.co/nyralabs/nyra_forced_aligner_multilingual
+#
+# This is the multilingual model of package 0.3: one shared XLS-R encoder and a
+# small model folder per language, 16 languages in all. FA-Bench runs English.
+# The first English model, nyralabs/nyra_forced_aligner_en on WavLM-large, ran
+# here up to package 0.2. `model` still takes it, or a local model directory.
+#
+# The same model with its voice isolator in front is the row nyra_fa_robust,
+# under exps/robust/.
 #
 # LICENCE. The nyra-forced-aligner package is MIT. The model is under the nyra
 # health Non-Commercial Research License. Read it before you run this recipe
@@ -14,6 +23,8 @@ granularity: [word]
 emits_confidence: true
 params:
   venv: venv
-  model: nyralabs/nyra_forced_aligner_en
+  model: nyralabs/nyra_forced_aligner_multilingual
+  language: en
+  denoise: false
   device: cuda
   timeout_s: 21600
