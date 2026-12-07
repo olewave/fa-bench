@@ -127,6 +127,15 @@ def test_nyra_fa_is_a_word_tier_batch_aligner():
     assert a.supports("A", "word") and not a.supports("A", "phone")
 
 
+def test_nyra_fa_passes_the_language_and_the_isolator_switch_to_its_worker():
+    """nyra_fa_robust is nyra_fa with denoise on, told to the worker as its last argument."""
+    plain = get_adapter(_spec("nyra_fa", "nyra_fa"))
+    assert plain._extra_argv() == ["cuda", "en", "0"]
+    robust = get_adapter(_spec("nyra_fa_robust", "nyra_fa"))
+    robust.params.update(language="en", denoise=True, device="cuda:1")
+    assert robust._extra_argv() == ["cuda:1", "en", "1"]
+
+
 def test_charsiu_bfa_registered():
     for adapter, src in (("charsiu", "arpabet"), ("bfa", "ipa")):
         a = get_adapter(_spec(adapter, adapter))
