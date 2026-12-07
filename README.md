@@ -50,7 +50,7 @@ seeded and reproducible from a single command.
   [MMS-FA](https://docs.pytorch.org/audio/stable/generated/torchaudio.pipelines.MMS_FA.html) ·
   [NeMo Forced Aligner](https://github.com/NVIDIA-NeMo/Speech/tree/main/tools/nemo_forced_aligner), Conformer and FastConformer checkpoints ·
   [NeuFA](https://github.com/thuhcsi/NeuFA) ·
-  [nyra forced aligner](https://huggingface.co/nyralabs/nyra_forced_aligner_en) ·
+  [nyra forced aligner](https://huggingface.co/nyralabs/nyra_forced_aligner_multilingual) ·
   [PocketSphinx](https://github.com/cmusphinx/pocketsphinx) ·
   [Qwen3-ForcedAligner](https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B) ·
   [rumblex](https://github.com/EdwardGlockner/rumblex) ·
