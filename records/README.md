@@ -21,6 +21,22 @@ release 2.0.0 the leaderboard ranks Track 2 among the systems as shipped and
 reports each cascade beside its aligner on Track 1, as the cost of
 recognition.
 
+## Retired rows
+
+A row leaves the board when a newer version of the same system takes its place, under rule 3 of the
+[board rules](../docs/rules/board_rules.md). Its last board scores stay here, with the date it left.
+
+| System | Version | Track | Last board score | Rank on its last day | Left the board | Replaced by |
+|---|---|---|---|---|---|---|
+| Google Chirp 2 | chirp_2, Speech-to-Text API v2 | 2, ASR with timestamps | 0.486 (95% CI 0.475 to 0.498) | 4 (range 3 to 4) | 7 December 2026 | Google Chirp 3 |
+
+## Use of TIMIT and Buckeye
+
+Each row answers whether TIMIT's and Buckeye's train, dev and test splits went into the system. Olewave publishes a
+short summary of its review of each row at [olewave.com](https://olewave.com/en/leaderboard/fa-bench/data-use), and the
+full review, with its sources and history, is available on request. The rules behind the answers are open, in
+[`docs/rules/data_use.md`](../docs/rules/data_use.md).
+
 ## About TIMIT
 
 TIMIT is read speech from 630 American English speakers. What makes it the gold
