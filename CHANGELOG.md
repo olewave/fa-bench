@@ -7,6 +7,65 @@ be compared only when no such change lies between them.
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-07
+
+This release changes how the label-checked boundary F1 pairs boundaries. If you
+compare boundary F1 across releases, read the first item under Changed. The
+word timestamp F1, which ranks the word board, stays the same.
+
+The records snapshot is still October 2026, scored with the old rule.
+`tests/repro/` still rebuilds it. The next snapshot will be scored with 2.2.0.
+
+Install it from PyPI.
+
+```bash
+pip install fa-bench==2.2.0
+```
+
+### Added
+
+- **Zyphra FuseAlign joins Track 1.** Zyphra contributed the `fusealign_hub`
+  adapter. It runs the multilingual noisy student checkpoint of
+  `Zyphra/fusealign` at step 60,000, pinned to one revision. The model reads
+  the audio and the transcript together and predicts each word's start and end
+  on a 1 ms grid. It scores the word tier. The package and the model are
+  Apache-2.0.
+
+  ```bash
+  cd evals && ./run_evals.sh fusealign_hub    # align clean audio, then score
+  ```
+
+- **rumblex joins Track 1.** Its author contributed the adapter. It aligns
+  words with the encoder of `Reson8/Rumble-2-Flash` and the CTC head that
+  ships with it, then places each word inside its 80 ms frame. It scores the
+  word tier. The package and the model are Apache-2.0.
+
+  ```bash
+  cd evals && ./run_evals.sh rumblex    # align clean audio, then score
+  ```
+
+- **Every new row states its training data.** Put a `data_use.yaml` in your
+  row's folder, copied from `docs/rules/templates/data_use.yaml`. It answers
+  whether TIMIT's and Buckeye's train, dev and test splits went into training
+  or tuning. `docs/rules/data_use.md` explains each question. CI fails a new
+  row folder that has no such file. Rows on the board before the rule are
+  exempt. Run the check yourself before you open a pull request.
+
+  ```bash
+  python tools/check_data_use.py
+  ```
+
+- **The board has written rules.** `docs/rules/board_rules.md` says which
+  systems hold a row. Each maker holds at most two places on each track, and
+  versions of one system share a place. `docs/rules/prerelease_rules.md` says
+  how Olewave scores a model before its launch.
+- **Retired rows keep their scores.** When a newer version of a system takes
+  its place, the older row's last scores move to the Retired rows table in
+  `records/README.md`. Google Chirp 2 is the first.
+- **Releases go to PyPI from GitHub.** Pushing a `v*` tag runs
+  `.github/workflows/publish.yml`, which uses trusted publishing. The README in
+  the published description links to files at that tag.
+
 ### Changed
 
 - **The label-checked boundary F1 judges each boundary against its partner,
@@ -26,7 +85,7 @@ be compared only when no such change lies between them.
   model the `en-us` preset picks when no model is named. The
   worker uses the 2.x API, takes the model by name, and drops the SIL and
   noise entries 2.1.0 inserts over gaps the transcript does not cover
-  (`nonspeech: drop`; `sil` keeps them as SIL). The `bfa_on_qwen3asr`
+  (`nonspeech: drop`, while `sil` keeps them as SIL). The `bfa_on_qwen3asr`
   recipe names the same model and setting, so BFA's row on recognized
   words is 2.1.0 too, measured again on the same Qwen3-ASR words. No other
   row moves.
