@@ -30,7 +30,7 @@ The board is free and will stay free. Before a row goes on it, we check how the 
 
 3. **Versions of one system share one place.** The newest public version takes the place, even when an earlier version scores higher. The earlier row leaves the board when the newer row goes live. A place belongs to one track, so an earlier row stays on a track until a newer version reaches that track too. For example, on 7 December 2026 Google Chirp 2 ranked 4th on Track 2 and Chirp 3 ranked 6th. Chirp 3 kept Google's place, and Chirp 2 left.
 
-4. **The board shows one setting per row.** You pick the recipe your row runs. Your other settings stay in the repository as recipes anyone can run. For example, MFA's row runs the default beam, and the wide beam is a recipe off the board.
+4. **The board shows one setting per row.** You pick the recipe your row runs, and that one setting runs every test set and every condition, clean and noisy. A row can't switch settings by corpus or by noise level. Your other settings stay in the repository as recipes anyone can run. For example, MFA's row runs the default beam, and the wide beam is a recipe off the board.
 
 5. **A retired row keeps its numbers.** Its last board scores go into the Retired rows table of [`records/README.md`](../../records/README.md), with the date it left the board. For example, Google Chirp 2 moved there on 7 December 2026.
 
