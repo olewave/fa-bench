@@ -2,7 +2,7 @@
 
 Version 1.1.0. December 2026.
 
-A pre-release evaluation scores your model on FA-Bench before you publish it. You get results verified by Olewave in time for your launch. These rules apply to every vendor in the same way.
+A pre-release evaluation scores your model on FA-Bench before you publish it. You get results verified by Olewave in time for your launch. These rules apply to every maker in the same way, as the board rules define a maker.
 
 ## The principle
 
@@ -32,11 +32,11 @@ Pre-release work must never help a model raise its test score. Every rule below 
 
 6. **The board scores the public release.** Make the release public at least 30 minutes before your announcement. For an open-weight model, we check the public files and code against your checksums. For a hosted API, the committed snapshot ID must answer on your public production endpoint, and we check that its output on a sample of dev clips matches our pre-release run. If everything matches, the results go live. If anything differs, the earlier numbers are void and we score the public version on our own schedule.
 
-7. **You decide whether the results go on the board.** After the test run you see the scores and the rank, and you choose. If you publish, the board lists the committed version once it is public, whatever the score, and you decide whether to cite the results. It takes one of your two places on that track under rule 2 of the [board rules](board_rules.md). If both are taken, you choose which row it replaces. If you withdraw, we publish nothing about the run, and its scores stay in our private records. We never say whether a lab is in pre-release testing before its model is public, and after a withdrawal we never say it at all.
+7. **You decide whether the results go on the board.** After the test run you see the scores and the rank range, and you choose. If you publish, the board lists the committed version once it is public, whatever the score, and you decide whether to cite the results. It joins the board under the [board rules](board_rules.md). It takes one of your two places on that track under rule 2, and a smaller size that ranks below your largest size shares that size's place under the Size term. When two of your models need one place, or both places are taken, you choose which row the board shows. The other stays in the repository as a recipe off the board, as rule 4 says. A launch under these rules doesn't count toward the monthly limit of board rule 8. If you withdraw, we publish nothing about the run, and its scores stay in our private records. We never say whether a maker is in pre-release testing before its model is public, and after a withdrawal we never say it at all.
 
 8. **Claims follow the board.** Quote a score or a rank as the board shows it, with the date. The board shows a rank range for each model. It is the range of ranks the model holds across 2,000 resampled test sets. Two close models can share a range. Credit the source as "FA-Bench leaderboard by Olewave" with a link to the [leaderboard](https://olewave.com/en/leaderboard/fa-bench).
 
-9. **The board entry says how it was scored.** It states that Olewave scored pre-release files in one run per model. It carries your statement on training data, shown as your statement.
+9. **The board entry says how it was scored.** It states that Olewave scored pre-release files in one run per model. It carries your answers to the four training-data questions of board rule 6, from the `data_use.yaml` described in [`data_use.md`](data_use.md), shown as your statement and checked as that page says.
 
 10. **Your files are used for the evaluation only.** We keep them in a private folder on our own server. Only the evaluator's account can read it. We delete them within 7 days after release, once the check in rule 6 is done. Olewave also makes the Olign aligner. Olign is listed on the board unranked, and nothing you send is used to develop it.
 
@@ -60,5 +60,5 @@ Use the contact form at https://www.olewave.com/en/contact_us/. A pre-release qu
 
 ## Changes
 
-- **1.1.0, December 2026.** A vendor may withdraw after the test run, and rule 13 marks a version changed after it as tuned on test. Rules 3 and 6 and the Version and Checksum terms cover hosted APIs. Rule 5 promises a rank range, rule 7 names the two places per track, and rule 10 deletes files within 7 days. Contact goes through the contact form.
+- **1.1.0, December 2026.** A maker may withdraw after the test run, and rule 13 marks a version changed after it as tuned on test. Rules 3 and 6 and the Version and Checksum terms cover hosted APIs. Rule 5 promises a rank range, rule 7 follows the board's places and Size term, rule 9 names `data_use.yaml`, and rule 10 deletes files within 7 days. Contact goes through the contact form.
 - **1.0.0, 8 December 2026** ([#43](https://github.com/olewave/fa-bench/pull/43)). First version.
