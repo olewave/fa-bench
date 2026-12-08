@@ -8,7 +8,9 @@ These rules decide which systems hold a row on the [FA-Bench leaderboard](https:
 
 The board is free and will stay free. Before a row goes on it, we check how the system was trained and tuned, and that check takes time. So each maker gets a fixed number of places, and each place shows the maker's current work.
 
-## Five terms
+## Six terms
+
+**Maker.** Whoever builds and releases the system. A maker can be a company, a lab or a single person, and every rule applies to each the same way. For example, Cohere is a maker, and so is the author of rumblex. A person who submits a system built at their company counts as that company.
 
 **Track.** One of the board's two tasks. Track 1 is forced alignment, which is given the words and finds their times. Track 2 is ASR with timestamps, which finds the words and their times. Track 1's word, phone and recognized-word tables are one track.
 
