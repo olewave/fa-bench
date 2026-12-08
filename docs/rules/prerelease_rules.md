@@ -57,3 +57,8 @@ A public model can join the board at any time by pull request. That route is fre
 ## Contact
 
 Use the contact form at https://www.olewave.com/en/contact_us/. A pre-release question concerns an unreleased model, so it comes through the form and never as a public issue. We send the fees, the confidentiality agreement and the scope template privately, after your first message.
+
+## Changes
+
+- **1.1.0, December 2026.** A vendor may withdraw after the test run, and rule 13 marks a version changed after it as tuned on test. Rules 3 and 6 and the Version and Checksum terms cover hosted APIs. Rule 5 promises a rank range, rule 7 names the two places per track, and rule 10 deletes files within 7 days. Contact goes through the contact form.
+- **1.0.0, 8 December 2026** ([#43](https://github.com/olewave/fa-bench/pull/43)). First version.

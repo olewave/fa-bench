@@ -1,6 +1,6 @@
 # FA-Bench board rules
 
-Version 1.0. December 2026.
+Version 1.2.0. December 2026.
 
 These rules decide which systems hold a row on the [FA-Bench leaderboard](https://olewave.com/en/leaderboard/fa-bench). They apply to every maker in the same way, for open and hosted systems alike. The [pre-release rules](prerelease_rules.md) cover scoring a model before its launch.
 
@@ -43,3 +43,10 @@ The board is free and will stay free. Before a row goes on it, we check how the 
 
 Ask about these rules in a [GitHub issue](https://github.com/olewave/fa-bench/issues). The answer stays public, so every maker
 reads the same one.
+
+## Changes
+
+- **1.2.0, 8 December 2026** ([#47](https://github.com/olewave/fa-bench/pull/47)). A smaller size is its own system only when its rank range overlaps the largest size's. Rule 4 runs one setting on every test set and condition. The examples are made up.
+- **1.1.0, 8 December 2026** ([#46](https://github.com/olewave/fa-bench/pull/46)). Rule 8, one update per place each month, and the Maker term.
+- **1.0.1, 8 December 2026** ([#45](https://github.com/olewave/fa-bench/pull/45)). Rules 6 and 7 describe each answer as the board shows it.
+- **1.0.0, 8 December 2026** ([#43](https://github.com/olewave/fa-bench/pull/43)). First version.
