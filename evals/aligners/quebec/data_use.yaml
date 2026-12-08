@@ -1,0 +1,72 @@
+system: "Yarn Quebec"
+version: "2026-12-08"
+maker: "Yarn"
+filled_by: "Aman Javeri Kadri (@ajkpersonal)"
+date: "2026-12-08"
+
+sources:
+  writeup: "https://quebec.yarn.so/"
+  docs: "https://quebec.yarn.so/llms.txt"
+  statement: "this file"
+
+datasets:
+  en/timit:
+    answer: "no"
+    source: writeup
+    note: >-
+      Phone network (dsp_h2_s0_e0) trained on HCRC Map Task (94 train sessions)
+      and LibriSpeech train-clean-100/360 (437.4 h of aligned audio after
+      filtering, no product audio), using frozen layers 1-2 of Whisper tiny.en
+      and MFA's English US ARPA pronunciation dictionary. Boundary model (h2_pmel_s0) trained on Map Task
+      train + 16,852 Gemini-labelled product boundaries. Waveform augmentation
+      uses peak-aligned Arni and Motus RIRs, DNS5 noise_fullband, and VCTK
+      (boundary-model babble only) / batch-rolled speech (phone-network babble).
+      TIMIT was never used for training, tuning, or evaluation.
+  en/buckeye:
+    train:
+      answer: "no"
+      source: writeup
+      note: >-
+        No Buckeye audio or labels were used to train any shipped weights or for
+        per-epoch early stopping.
+    dev:
+      answer: "no"
+      source: statement
+      note: >-
+        No Buckeye dev split files were used for training or per-epoch early
+        stopping. Full FA-Bench en/buckeye/dev (clean + 4 noisy conditions) plus
+        Map Task were used to choose Part 1/Part 2 design settings (anchor
+        penalty, pmel vs zmel, network epoch/seed, boundary seed).
+    test_training:
+      answer: "no"
+      source: writeup
+      note: >-
+        No Buckeye test split files were used for training.
+    test_tuning:
+      answer: "no"
+      source: statement
+      note: >-
+        No Buckeye test split files were used for tuning. All release settings
+        were chosen on en/buckeye/dev and Map Task before the single frozen
+        evaluation on en/buckeye/test.
+
+settings_chosen:
+  - setting: boundary model soft anchor penalty (ANCHOR_PENALTY)
+    value: "0.08 per 5 ms frame"
+    chosen_on: [en/buckeye/dev]
+    score: "joint Pareto optimum of Buckeye dev wts_f1 (clean + 4 noisy) and Map Task whole-recording <=20 ms / bad deletion rate"
+    source: statement
+  - setting: boundary model log-mel normalization (pmel vs zmel) and seed
+    value: "p99.5 peak-anchored log-mels (pmel), seed 0 (h2_pmel_s0)"
+    chosen_on: [en/buckeye/dev]
+    score: "Buckeye dev wts_f1 (clean + 4 noisy), WBE MAE, and Map Task bad deletion rate across 3 independent seeds"
+    source: statement
+  - setting: single-net H2 checkpoint epoch, schedule, and seed
+    value: "epoch 0, seed 0 (dsp_h2_s0_e0)"
+    chosen_on: [en/buckeye/dev]
+    score: "Buckeye dev wts_f1 (clean + 4 noisy), Map Task bad deletion rate / gross error, and multi-speaker bleed/mixed_quiet checks across 3 seeds and cooled-LR ablations"
+    source: statement
+
+statement: >-
+  To the best of my knowledge these answers are true for the version above.
+  I will update this file when a new version changes them.

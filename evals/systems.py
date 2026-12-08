@@ -148,6 +148,7 @@ DISPLAY = {
     # name. A run on a later release takes that release's name when it is published.
     "olign_v1": "Olign 1.0",
     "olign_v1_asr": "Olign 1.0",
+    "quebec": "Yarn Quebec",
     "parakeet_tdt": "Parakeet-TDT",
     "whisper3": "Whisper large-v3",
     "granite_speech_plus": "Granite Speech 4.1 Plus",
@@ -237,6 +238,7 @@ FAMILY = {
     "olign": "proprietary",
     "olign_v1": "proprietary",
     "olign_v1_asr": "proprietary",
+    "quebec": "proprietary",
 }
 
 

@@ -300,6 +300,49 @@ def elevenlabs_fa_parse(r: dict, model: str, opts: dict) -> tuple[list[Word], di
 
 
 # --------------------------------------------------------------------------
+# Yarn Quebec forced alignment -- multipart audio + reference transcript to
+# https://quebec.yarn.so/align. TRACK 1, word tier, commercial.
+# --------------------------------------------------------------------------
+QUEBEC_URL = "https://quebec.yarn.so/align"
+QUEBEC_USER_AGENT = "fa-bench-quebec/1"
+
+
+def quebec_call(blob: bytes, path: str, model: str, opts: dict, key: str,
+                timeout_s: float, retries: int) -> dict:
+    """POST the audio and the reference transcript to Quebec's /align route."""
+    text = str(opts.get("text") or "").strip()
+    if not text:
+        raise CloudASRError("quebec: forced alignment needs the reference "
+                            "transcript, and none was given")
+    base = str(opts.get("base_url") or "").rstrip("/")
+    url = f"{base}/align" if base else QUEBEC_URL
+    ctype, body = multipart({"text": text}, {"file": (path.rsplit("/", 1)[-1],
+                                                      content_type(path), blob)})
+    auth = key if key.startswith("Bearer ") else f"Bearer {key}"
+    _note("endpoint", url)
+    _note("api_version", "v1")
+    return request_json(url, method="POST", data=body,
+                        headers={"Authorization": auth,
+                                 "Content-Type": ctype,
+                                 "User-Agent": QUEBEC_USER_AGENT},
+                        timeout_s=timeout_s, retries=retries)
+
+
+def quebec_parse(r: dict, model: str, opts: dict) -> tuple[list[Word], dict]:
+    """`words` carry text, start and end in seconds; no per-word confidence."""
+    words: list[Word] = []
+    for w in r.get("words") or []:
+        text = str(w.get("text") or "")
+        if not text.strip():
+            continue
+        words.append([text, float(w["start"]), float(w["end"]), None])
+    meta: dict = {"api_model": model}
+    if isinstance(r.get("cost_usd"), (int, float)):
+        meta["cost_usd"] = float(r["cost_usd"])
+    return words, meta
+
+
+# --------------------------------------------------------------------------
 # Olign v1, Olewave's job API. Submit, then poll the job until it is done.
 # --------------------------------------------------------------------------
 OLIGN_V1_URL = "https://api.olewave.com/olign/v1"
@@ -1219,10 +1262,14 @@ def host_for(provider: str, opts: dict) -> str:
         if opts.get("project_id") and loc and loc != "global":
             return f"{loc}-speech.googleapis.com"
         return "speech.googleapis.com"
+    if provider == "quebec" and opts.get("base_url"):
+        u = str(opts["base_url"])
+        return u.split("://")[-1].split("/")[0] if u else "quebec.yarn.so"
     return {"deepgram": "api.deepgram.com",
             "assemblyai": "api.assemblyai.com",
             "elevenlabs": "api.elevenlabs.io",
             "elevenlabs_fa": "api.elevenlabs.io",
+            "quebec": "quebec.yarn.so",
             "olign_v1": "api.olewave.com",
             "speechmatics": "asr.api.speechmatics.com"}.get(provider, "")
 
@@ -1249,6 +1296,9 @@ PROVIDERS = {
     # entries apart from Scribe's.
     "elevenlabs_fa": (elevenlabs_fa_call, elevenlabs_fa_parse, "forced-alignment",
                       ("ELEVENLABS_STT_API_KEY", "ELEVENLABS_API_KEY", "XI_API_KEY")),
+    # Yarn Quebec forced alignment (https://quebec.yarn.so/align), Track 1 word
+    # tier. Bearer API key from QUEBEC_API_KEY.
+    "quebec": (quebec_call, quebec_parse, "align", ("QUEBEC_API_KEY",)),
     # Olewave's own job API. One key serves both of its modes, with the
     # transcript (Track 1) and without it (Track 2).
     "olign_v1": (olign_v1_call, olign_v1_parse, "olign-1.0", ("OLIGN_API_KEY",)),

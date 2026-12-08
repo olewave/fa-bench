@@ -43,6 +43,9 @@ PRICES = {
     # Track 1, evals/aligners/elevenlabs_fa. ElevenLabs bills forced alignment
     # at its Speech to Text rate, so it is priced as Scribe is.
     "elevenlabs_fa": (0.400, 1, "forced alignment, at the Scribe rate; verify"),
+    # Track 1, evals/aligners/quebec. Yarn Quebec /align: $0.16/hr billed per
+    # second with no per-request minimum; failed requests are free.
+    "quebec": (0.160, 1, "Yarn Quebec /align $0.16/hr, per second, no minimum"),
     # v2 CONFIRMED by measurement, not by the pricing page: a 2.15 s request
     # came back with "totalBilledDuration": "3s", so it rounds up to the
     # second, not to a 15 s increment. That is the difference between $39 and
@@ -122,9 +125,9 @@ def _actual() -> int:
     import wave
 
     rows = []
-    # The forced aligner bills from the same account but files under Track 1.
+    # Track 1 commercial aligners share the same response-cache layout.
     caches = glob.glob(str(ROOT / "evals/timestamp_asrs/**/cache"), recursive=True)
-    caches += glob.glob(str(ROOT / "evals/aligners/elevenlabs_fa/cache"))
+    caches += glob.glob(str(ROOT / "evals/aligners/*/cache"))
     for tool_dir in sorted(caches):
         tool = Path(tool_dir).parent.name
         billed = audio = 0.0
