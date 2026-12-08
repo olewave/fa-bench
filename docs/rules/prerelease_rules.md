@@ -135,7 +135,7 @@ scope template privately, after your first message.
 
 ## Changes
 
-- **1.1.0, 8 December 2026.** A maker may withdraw after the test run, and rule 13 marks a version changed after it as
+- **1.1.0, 8 December 2026** ([#48](https://github.com/olewave/fa-bench/pull/48)). A maker may withdraw after the test run, and rule 13 marks a version changed after it as
   tuned on test. Rules 3 and 6 and the Version and Checksum terms cover hosted APIs. Rule 4 lets a new launch return
   after 90 days. Rule 5 promises a rank range. Rule 7 follows the board's places and Size term. Rule 9 names
   `data_use.yaml`. Rule 10 deletes files within 7 days of release or withdrawal. Questions go through the contact form.
