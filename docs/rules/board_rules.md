@@ -10,7 +10,7 @@ The board is free and will stay free. Before a row goes on it, we check how the 
 
 ## Six terms
 
-**Maker.** Whoever builds and releases the system. A maker can be a company, a lab or a single person, and every rule applies to each the same way. For example, Cohere is a maker, and so is the author of rumblex. A person who submits a system built at their company counts as that company.
+**Maker.** Whoever builds and releases the system. A maker can be a company, a lab or a single person, and every rule applies to each the same way. For example, a speech company is a maker, and so is a student who releases an aligner on their own. A person who submits a system built at their company counts as that company.
 
 **Track.** One of the board's two tasks. Track 1 is forced alignment, which is given the words and finds their times. Track 2 is ASR with timestamps, which finds the words and their times. Track 1's word, phone and recognized-word tables are one track.
 
@@ -26,7 +26,7 @@ The board is free and will stay free. Before a row goes on it, we check how the 
 
 1. **A row costs nothing and comes by pull request.** Open a PR on [github.com/olewave/fa-bench](https://github.com/olewave/fa-bench). It adds an adapter and a recipe, reports your own numbers on the 20 cells, and answers the training-data questions of rule 6. The 20 cells are the four dev and test sets, each scored clean and in four degradations. We run the recipe again on our hardware, and the row goes live when the two runs agree. For example, IBM's Granite Speech came in as [PR #23](https://github.com/olewave/fa-bench/pull/23) and BFA 2.1.0 as [PR #37](https://github.com/olewave/fa-bench/pull/37).
 
-2. **Each maker holds at most two places on each track, and the two must be different systems.** Two systems differ when they use different architectures, or when one is a smaller size that counts as its own system under the Size term above. Two versions or two settings of one system never fill two places. A system on both tracks takes one place on each. For example, Meta holds its two Track 1 places with UnitY2 and MMS-FA, and Cohere holds its two Track 2 places with Transcribe 2.0 and 2.0 Nano.
+2. **Each maker holds at most two places on each track, and the two must be different systems.** Two systems differ when they use different architectures, or when one is a smaller size that counts as its own system under the Size term above. Two versions or two settings of one system never fill two places. A system on both tracks takes one place on each. For example, a maker with a CTC aligner and an HMM aligner can hold both of its Track 1 places with them.
 
 3. **Versions of one system share one place.** The newest public version takes the place, even when an earlier version scores higher. The earlier row leaves the board when the newer row goes live. A place belongs to one track, so an earlier row stays on a track until a newer version reaches that track too. For example, on 7 December 2026 Google Chirp 2 ranked 4th on Track 2 and Chirp 3 ranked 6th. Chirp 3 kept Google's place, and Chirp 2 left.
 
