@@ -27,7 +27,7 @@ the board unranked.
 ## Links from the board
 
 Each training-data mark on the board links to the row's section of the review page, for example
-`https://olewave.com/en/leaderboard/fa-bench/data-use#nyra-fa`. A board column covers every dataset of the language. It
+`https://olewave.com/en/leaderboard/fa-bench/data-use#montreal-fa`. A board column covers every dataset of the language. It
 reads Partly when one dataset's answer is Yes and another's is No. Otherwise it reads Yes when any dataset's answer is
 Yes, Not disclosed when any is Not disclosed, and No only when all are No. The definitions below and the split lists stay
 here and under `datasets/`, written once.
