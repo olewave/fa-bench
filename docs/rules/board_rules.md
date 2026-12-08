@@ -1,6 +1,6 @@
 # FA-Bench board rules
 
-Version 1.2.0. December 2026.
+Version 1.2.0. 8 December 2026.
 
 These rules decide which systems hold a row on the [FA-Bench leaderboard](https://olewave.com/en/leaderboard/fa-bench). They apply to every maker in the same way, for open and hosted systems alike. The [pre-release rules](prerelease_rules.md) cover scoring a model before its launch.
 
