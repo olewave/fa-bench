@@ -104,6 +104,8 @@ _OPT_KEYS = (
     # Azure. api_version is pinned in the recipe and Azure has changed the
     # response shape across versions, so it belongs to the answer.
     "api_version", "profanity_filter_mode", "max_speakers",
+    # MAI-Transcribe on the Azure fast endpoint, see evals/timestamp_asrs/mai_transcribe.
+    "enhanced_model", "transcribe_style",
     # `api` picks which Azure endpoint answers, and the two return different
     # TEXT for the same audio -- lexical against inverse-normalised -- so it
     # belongs to the answer and to the cache key.

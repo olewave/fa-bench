@@ -1,0 +1,24 @@
+system: "MAI-Transcribe-2.5"
+version: "MAI-Transcribe-2.5, Azure Speech api-version 2025-10-15"
+maker: "Microsoft AI"
+filled_by: "Wei Chu (@weiwchu), Olewave, from Microsoft's public pages, until Microsoft AI files its own"
+date: "2026-12-09"
+
+# Microsoft's public pages describe the model and its API but say nothing about
+# its training data, so every answer below is "not disclosed". The 2.5 model
+# card PDF was not published at the expected address on 2026-12-09, and the
+# MAI-Transcribe-2 card names no training data either.
+sources:
+  announcement: "https://microsoft.ai/news/mai-transcribe-2-5"
+  docs: "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe"
+  catalog: "https://ai.azure.com/catalog/models/MAI-Transcribe-2.5"
+
+datasets:
+  en/timit: {answer: "not disclosed"}
+  en/buckeye: {answer: "not disclosed"}
+
+settings_chosen: []
+
+statement: >-
+  To the best of my knowledge these answers are true for the version above.
+  I will update this file when a new version changes them.

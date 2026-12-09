@@ -84,6 +84,9 @@ PRICES = {
     # real number off the Azure portal before quoting it. The per-request
     # rounding is also unconfirmed, and that is the part that decides whether
     # 47,805 short utterances cost $41 or several times that.
+    # MAI-Transcribe-2.5 on Azure Speech, $0.10/hr per Microsoft AI's launch
+    # post of 2026-12-03. The Azure pricing page did not list 2.5 yet then.
+    "mai_transcribe": (0.100, 1, "MAI-Transcribe-2.5 $0.10/hr per the launch post -- VERIFY"),
     "azure": (1.000, 1, "AI Speech ~$1.00/audio hour standard -- VERIFY, and "
                         "confirm the rounding before a sweep"),
     "google_stt": (0.960, 1,  "v2 chirp_2 $0.016/min, billed to the second "
