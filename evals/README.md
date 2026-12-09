@@ -78,7 +78,7 @@ mismatch, since a `.so` is loaded once per process.
 | mms_fa, torchaudio_asr | share `aligners/torchaudio_fa/venv`, the same package |
 | whisperx_asr | shares `aligners/whisperx/venv` |
 | olign | none, a REST client of the hosted API |
-| assemblyai, aws, azure, deepgram, elevenlabs, elevenlabs_fa, google_stt, ibm, speechmatics | none, HTTPS from the shared venv |
+| assemblyai, aws, azure, deepgram, elevenlabs, elevenlabs_fa, google_stt, ibm, quebec, speechmatics | none, HTTPS from the shared venv |
 
 Each declares its own in `params.venv`, and `SubprocessAligner` refuses to
 load without it. They run in batches by construction, since a subprocess per
@@ -317,7 +317,7 @@ pass on an environment you built.
 | `whisper3` | transformers, Apache-2.0 | openai/whisper-large-v3, Apache-2.0 | none |
 | `whisper_ts` | linto-ai/whisper-timestamped, AGPL-3.0 | Whisper large-v3, MIT | AGPL code, and dtw-python is GPL-3.0 or later |
 | `*_on_*` cascades | the two systems they chain | the two systems they chain | each cascade carries the terms of both |
-| cloud rows and `elevenlabs_fa`, `olign`, `olign_v1` | a web API, called over HTTPS | the vendor's service | the vendor's terms of service apply to every call |
+| cloud rows and `elevenlabs_fa`, `olign`, `olign_v1`, `quebec` | a web API, called over HTTPS | the vendor's service | the vendor's terms of service apply to every call |
 
 `fabench[maps]` pulls in g2p-en, which lists the GPL package `distance` as a
 requirement and never imports it.

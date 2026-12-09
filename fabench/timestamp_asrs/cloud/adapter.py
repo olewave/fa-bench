@@ -64,6 +64,7 @@ _EXHAUSTED = (
     ("quota exceeded", "the account's quota is exhausted"),
     ("quota_exceeded", "the account's quota is exhausted"),
     ("insufficient_quota", "the account's quota is exhausted"),
+    ("insufficient_balance", "the account's balance is exhausted"),
     ("out of credits", "the account is out of credits"),
     ("subscriptionrequiredexception", "the account is not subscribed to this service"),
 )

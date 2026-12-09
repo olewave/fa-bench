@@ -1,0 +1,30 @@
+# Yarn Quebec forced alignment. TRACK 1, WORD TIER, COMMERCIAL.
+#
+# Calls POST https://quebec.yarn.so/align with the audio file and the reference
+# transcript, and returns start and end times in seconds for each word.
+#
+# CREDENTIAL: QUEBEC_API_KEY from the environment or .fabench.env (gitignored).
+# Create a key with `curl -X POST https://quebec.yarn.so/keys`. Never commit a
+# key to a tracked config.
+#
+# COST: $0.16 per audio hour, billed per second with no per-request minimum
+# (failed requests are not charged). Across all 47,805 utterances / 34.1 audio
+# hours of TIMIT + Buckeye (clean + 4 degradations), the full grid is ~$5.46.
+# `evals/timestamp_asrs/cloud_cost.py` reads the real durations.
+#
+# Words only: the /align endpoint returns word times and no phone tier, so the
+# row sits in the Track 1 word tables alone.
+name: quebec
+adapter: quebec
+access: commercial
+enabled: true
+modes: [A]
+granularity: [word]
+emits_confidence: false
+params:
+  concurrency: 8
+  timeout_s: 180
+  retries: 5
+  cache: true
+  # Uncomment to cap spend while checking a new key on one cell.
+  # max_calls: 200

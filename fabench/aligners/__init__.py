@@ -29,6 +29,10 @@ _REGISTRY = {
     # beside its own track-2 row `elevenlabs`. HTTPS, no venv, like the cloud
     # ASRs below, whose cache and spend cap it shares.
     "elevenlabs_fa": "fabench.aligners.elevenlabs_fa:ElevenLabsFA",
+    # Yarn Quebec forced alignment (https://quebec.yarn.so/align): given audio
+    # and the reference transcript, returns word start/end times. Track 1, word
+    # tier, commercial HTTPS endpoint sharing CloudASR's cache and spend cap.
+    "quebec": "fabench.aligners.quebec:Quebec",
     # Olign v1, Olewave's job API, given the reference transcript. Its
     # one-step Track 2 row, which recognizes the words itself, is olign_v1_asr.
     "olign_v1": "fabench.aligners.olign_v1:OlignV1",
