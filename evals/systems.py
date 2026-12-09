@@ -172,6 +172,13 @@ DISPLAY = {
     "whisperx": "WhisperX",
     # The package writes its name in lower case.
     "rumblex": "rumblex",
+    # Named as Cohere names the two checkpoints. The forced-alignment rows are
+    # the same checkpoints handed the reference, and the two tracks never share
+    # a table, so they carry the same names, as CrisperWhisper's rows do.
+    "cohere_transcribe": "Cohere Transcribe 2.0",
+    "cohere_transcribe_fa": "Cohere Transcribe 2.0",
+    "cohere_transcribe_nano": "Cohere Transcribe 2.0 Nano",
+    "cohere_transcribe_nano_fa": "Cohere Transcribe 2.0 Nano",
 }
 
 
@@ -226,6 +233,16 @@ FAMILY = {
     # Viterbi over the auxiliary CTC head of Rumble-2-Flash. The ASR decoder
     # never runs here; what places the boundary is the CTC path.
     "rumblex": "ctc",
+    # CTC forced alignment on the checkpoint's word timestamp head (80 ms) only
+    # anchors each word. What places its start and end is the word boundary
+    # head, a frame classifier on the 10 ms spectrogram frames, through a
+    # dynamic program that keeps the words in order near their anchors: a
+    # frame scorer plus DP, the mechanism class of charsiu and FALCON. The
+    # decoder only supplies the words, on track 2.
+    "cohere_transcribe": "frame",
+    "cohere_transcribe_fa": "frame",
+    "cohere_transcribe_nano": "frame",
+    "cohere_transcribe_nano_fa": "frame",
     # NOT attention, despite the upstream naming. The whole aligner is four
     # nn.Conv1d layers with ReLU and dropout over text and unit embeddings,
     # then a negative L2 distance between every frame and every token,
@@ -302,6 +319,11 @@ PIPELINE = {
     "crisperwhisper": "one-step",   # cross-attention
     "whisper3": "one-step",         # cross-attention DTW
     "granite_speech_plus": "one-step",   # times are tokens in the same decode
+    # One checkpoint, one generate() call: the words and the logits of both
+    # timing heads come from the same encoder pass. No second model times the
+    # words, unlike qwen3_asr and whisperx_asr.
+    "cohere_transcribe": "one-step",
+    "cohere_transcribe_nano": "one-step",
     "whisper_ts": "one-step",       # cross-attention DTW, same decode
     "torchaudio_asr": "one-step",   # CTC frame spans from the same decode
     "whisperx_asr": "two-step",     # Whisper decodes, wav2vec2 re-aligns its words

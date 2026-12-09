@@ -1,0 +1,26 @@
+# Cohere Transcribe 2.0 Nano (0.5B) -- ASR WITH WORD TIMESTAMPS.
+#
+# The same recipe as ../../config.yaml (cohere_transcribe), on the 0.5B
+# checkpoint, with the same worker, venv and settings. Its forced-alignment row
+# is `cohere_transcribe_nano_fa` (evals/aligners/cohere_transcribe_fa/exps/nano/).
+name: cohere_transcribe_nano
+adapter: cohere_transcribe
+enabled: true
+modes: [A]
+granularity: [word]
+emits_confidence: false
+params:
+  venv: ../../venv
+  model: CohereLabs/cohere-transcribe-2.0-nano
+  revision: 5c711e69110b7a9759876fe2e1ad4d831ab7bdc8
+  device: cuda
+  dtype: bfloat16
+  batch_size: 32
+  language: en
+  transcript_mode: verbatim
+  timestamp_mode: boundary_head
+  timeout_s: null
+  # torch ships its own CUDA libraries; a CUDA compat directory on the path
+  # can shadow the driver's libcuda (as for granite_speech_plus).
+  env:
+    LD_LIBRARY_PATH: null

@@ -1,0 +1,42 @@
+# Cohere Transcribe 2.0 (2B) -- ASR WITH WORD TIMESTAMPS, one model, one call.
+#
+# It IGNORES the reference transcript and decodes its own, so its rows mix
+# recognition error with timing error. The same checkpoint handed the reference
+# is `cohere_transcribe_fa` (evals/aligners/cohere_transcribe_fa/), and the
+# 0.5B checkpoint is `cohere_transcribe_nano` (exps/nano/).
+#
+# One generate() call returns the words and, from the same encoder pass, the
+# logits of the checkpoint's word timestamp (CTC) and word boundary heads, which
+# the processor's align_word_timestamps uses to time the decoded words. No
+# second model is loaded: one system as shipped, not a cascade.
+#
+# The settings below are the ones the official run uses, and they are the
+# model card's defaults: bf16, greedy decoding, English, the verbatim transcript
+# mode, boundary-head timestamps, and the feature extractor's dither left on.
+# batch_size only sets how many utterances share a forward pass.
+#
+# Word level only; absent from phone tables by construction.
+# Runs in its own interpreter (see fabench/timestamp_asrs/subprocess_asr.py).
+name: cohere_transcribe
+adapter: cohere_transcribe
+enabled: true
+modes: [A]
+granularity: [word]
+emits_confidence: false
+params:
+  venv: venv
+  model: CohereLabs/cohere-transcribe-2.0
+  revision: 48365bd792a8542f8a833ee468c261106a9dc80d
+  device: cuda
+  dtype: bfloat16
+  batch_size: 32
+  language: en
+  transcript_mode: verbatim
+  timestamp_mode: boundary_head
+  # The worker is BATCH: results are read when it exits, so a timeout would
+  # discard a finished cell (see subprocess_aligner.load()).
+  timeout_s: null
+  # torch ships its own CUDA libraries; a CUDA compat directory on the path
+  # can shadow the driver's libcuda (as for granite_speech_plus).
+  env:
+    LD_LIBRARY_PATH: null

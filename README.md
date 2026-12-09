@@ -43,6 +43,7 @@ seeded and reproducible from a single command.
 - **Forced aligners**, given the reference transcript.
   [BFA](https://github.com/tabahi/bournemouth-forced-aligner) ·
   [Charsiu](https://github.com/lingjzhu/charsiu) ·
+  [Cohere Transcribe 2.0](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) and [2.0 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) ·
   [CrisperWhisper](https://github.com/nyrahealth/CrisperWhisper) ·
   [FALCON](https://github.com/MLSpeech/FALCON) ·
   [MAPS](https://github.com/MasonPhonLab/MAPS) ·
@@ -59,6 +60,7 @@ seeded and reproducible from a single command.
   [UnitY2](https://github.com/facebookresearch/seamless_communication) ·
   [WhisperX](https://github.com/m-bain/whisperx)
 - **Open ASR with timestamps**, decoding their own words.
+  [Cohere Transcribe 2.0](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) and [2.0 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) ·
   [Granite Speech 4.1 Plus](https://huggingface.co/ibm-granite/granite-speech-4.1-2b-plus) ·
   [Parakeet-TDT](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) ·
   [Qwen3-ASR](https://huggingface.co/Qwen/Qwen3-ASR-1.7B) ·
