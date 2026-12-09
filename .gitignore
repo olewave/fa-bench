@@ -7,6 +7,8 @@ __pycache__/
 .pytest_cache/
 *.egg-info/
 .ipynb_checkpoints/
+evals/data/work/canonical/
+evals/data/work/manifests/
 
 # Data & outputs (never committed — corpora are licensed/restricted)
 /data/

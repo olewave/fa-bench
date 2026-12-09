@@ -7,6 +7,12 @@ be compared only when no such change lies between them.
 
 ## [Unreleased]
 
+### Added
+
+- **BFA files its maker's statement.** `evals/aligners/bfa/data_use.yaml`
+  answers the training-data questions for 2.2.0, and `bfa` leaves the
+  checker's `NO_STATEMENT` list.
+
 ### Changed
 
 - **BFA moves from 2.1.0 to 2.2.0, and its rows move with it.** 2.2.0 adds a
