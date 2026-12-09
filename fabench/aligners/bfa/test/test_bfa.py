@@ -41,3 +41,11 @@ def test_bfa_real_audio():
     for p in out.phones:
         assert 0 <= p.start <= p.end
         assert p.conf is not None
+
+
+def test_bfa_bonus_argv():
+    """The recipe's boundary_bonus_weight reaches the worker; 0 is kept, not dropped."""
+    assert get_adapter(_spec())._extra_argv() == ["en-us", "cpu", "drop", "-"]
+    spec = _spec()
+    spec.params["boundary_bonus_weight"] = 0
+    assert get_adapter(spec)._extra_argv()[-1] == "0.0"

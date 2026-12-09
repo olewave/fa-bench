@@ -16,7 +16,7 @@ REPO=$HERE/repo; mkdir -p "$REPO"
 # table in results/README.md). Bumping it is a deliberate act: change the
 # pin, re-run the sweep, regenerate provenance -- never let a fresh install
 # silently measure a different release.
-"$REPO/env/bin/pip" install -q "bournemouth-forced-aligner[ph66]==2.1.0"
+"$REPO/env/bin/pip" install -q "bournemouth-forced-aligner[ph66]==2.2.0"
 # torch arrives TRANSITIVELY here and resolves to a cu13x build from PyPI,
 # which does not work against this box's CUDA 12.9 driver --
 # torch.cuda.is_available() returns False and the aligner silently runs on

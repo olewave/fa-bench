@@ -17,10 +17,12 @@ granularity:
 params:
   venv: ../../aligners/bfa/repo/env
   preset: en-us
-  # The board's BFA row runs CUPE-3-en with the inserted gap fill dropped, as
-  # evals/aligners/bfa/config.yaml does, so the cascade times the words the same way.
+  # The board's BFA row runs CUPE-3-en with the inserted gap fill dropped and the
+  # onset bonus off, as evals/aligners/bfa/config.yaml does, so the cascade times
+  # the words the same way.
   model: CUPE-3-en
   nonspeech: drop
+  boundary_bonus_weight: 0
   python: /usr/bin/python3.12
   device: cuda
   requires_transcript_hyp: true
