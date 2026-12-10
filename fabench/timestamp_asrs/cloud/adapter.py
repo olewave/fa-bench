@@ -64,6 +64,7 @@ _EXHAUSTED = (
     ("quota exceeded", "the account's quota is exhausted"),
     ("quota_exceeded", "the account's quota is exhausted"),
     ("insufficient_quota", "the account's quota is exhausted"),
+    ("requests per day", "the account's daily request limit is used up"),
     ("insufficient_balance", "the account's balance is exhausted"),
     ("out of credits", "the account is out of credits"),
     ("subscriptionrequiredexception", "the account is not subscribed to this service"),
@@ -747,3 +748,18 @@ class GoogleSTT(CloudASR):
     def requires_bearer(self) -> bool:
         # project_id is what selects v2, and v2 rejects API keys outright.
         return bool(self.params.get("project_id"))
+
+
+class GeminiTranscribe(CloudASR):
+    """Gemini 3.5 Transcribe. One Interactions POST, audio inline, verbatim mode."""
+    provider = "gemini"
+    default_model = "gemini-3.5-transcribe"
+    #: MEASURED on 2026-10-16, Google documents no resolution. Every one of 586
+    #: word times over 28 Buckeye dev utterances lands on a 100 ms grid and none
+    #: on 50 ms, although the example response in Google's own docs shows
+    #: "0.450s". Words are gapless, each end being the next start, and 9 of
+    #: the 293 words came back with a duration of exactly zero. A 100 ms grid
+    #: caps time-only word F1 at 0.40 for the 20 ms tolerance and 0.20 at
+    #: 10 ms, see evals/measure_grid.py.
+    frame_s = 0.100
+

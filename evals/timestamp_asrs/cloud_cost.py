@@ -87,6 +87,9 @@ PRICES = {
     # MAI-Transcribe-2.5 on Azure Speech, $0.10/hr per Microsoft AI's launch
     # post of 2026-12-03. The Azure pricing page did not list 2.5 yet then.
     "mai_transcribe": (0.100, 1, "MAI-Transcribe-2.5 $0.10/hr per the launch post -- VERIFY"),
+    # Gemini 3.5 Transcribe, paid tier: $0.003/min audio in plus about
+    # $0.002/min text out (Google's estimate), about $0.30/hr together.
+    "gemini": (0.300, 1, "Gemini 3.5 Transcribe ~$0.30/hr in+out per Google's per-minute estimates -- VERIFY"),
     "azure": (1.000, 1, "AI Speech ~$1.00/audio hour standard -- VERIFY, and "
                         "confirm the rounding before a sweep"),
     "google_stt": (0.960, 1,  "v2 chirp_2 $0.016/min, billed to the second "

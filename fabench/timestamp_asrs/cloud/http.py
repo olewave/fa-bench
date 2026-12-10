@@ -32,7 +32,13 @@ import uuid
 from collections.abc import Callable
 
 #: Retryable. 408 request timeout, 429 rate limit, 5xx server side.
-RETRY_STATUS = frozenset({408, 409, 425, 429, 500, 502, 503, 504})
+#: 520 to 524 are Cloudflare's codes for a failed or slow origin. Quebec sits
+#: behind Cloudflare and lost two Buckeye clips to one 520 each, unretried.
+RETRY_STATUS = frozenset({408, 409, 425, 429, 500, 502, 503, 504,
+                          520, 521, 522, 523, 524})
+
+#: Longest server-requested wait honoured. Longer means a quota window.
+MAX_RETRY_AFTER_S = 600.0
 
 #: Per-call counters, THREAD-LOCAL because align_corpus fans these calls across
 #: a pool and a shared dict would mix one utterance's retries into another's.
@@ -139,7 +145,13 @@ def request(
                          or (e.code in retry_empty and not body.strip()))
             if not retryable or attempt == retries:
                 raise CloudASRError(last) from e
-            wait = _retry_after(e) or min(max_backoff_s, backoff_s * 2 ** attempt)
+            ra = _retry_after(e)
+            # A Retry-After of hours is a daily quota, not congestion. Sleeping it
+            # out left a Gemini sweep silent for 8 h with no sign of why, so the
+            # caller gets the error now and the adapter decides.
+            if ra is not None and ra > MAX_RETRY_AFTER_S:
+                raise CloudASRError(f"{last} (Retry-After {ra:.0f} s)") from e
+            wait = ra or min(max_backoff_s, backoff_s * 2 ** attempt)
         except Exception as e:                      # URLError, socket.timeout, ssl
             last = f"{type(e).__name__}: {e}"
             if attempt == retries:

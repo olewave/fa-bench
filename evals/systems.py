@@ -126,6 +126,8 @@ DISPLAY = {
     # there is no model name to carry here.
     "azure": "Azure AI Speech",
     "mai_transcribe": "MAI-Transcribe-2.5",
+    "gemini": "Gemini 3.5 Transcribe",
+    "gemini_t1": "Gemini Transcribe 1",
     # The pair is named by what differs, as the two NeMo-FA rows are.
     "google_stt_chirp2": "Google Chirp 2",
 
@@ -204,6 +206,8 @@ FAMILY = {
     "aws": "proprietary",
     "azure": "proprietary",
     "mai_transcribe": "proprietary",
+    "gemini": "proprietary",
+    "gemini_t1": "proprietary",
     "google_stt_chirp2": "proprietary",
     "neufa": "attention",       # bidirectional attention (not evaluated)
     "bfa": "ctc",               # CUPE + CTC
@@ -314,6 +318,8 @@ PIPELINE = {
     "aws": "one-step",
     "azure": "one-step",
     "mai_transcribe": "one-step",
+    "gemini": "one-step",
+    "gemini_t1": "one-step",
     "google_stt_chirp2": "one-step",
 }
 
