@@ -29,7 +29,14 @@ class BFA(SubprocessAligner):
     default_model = "-"              # "-" = the model the preset picks
 
     def _extra_argv(self) -> list[str]:
-        """worker.py <jobs> <model|-> <preset> <device> <nonspeech>."""
+        """worker.py <jobs> <model|-> <preset> <device> <nonspeech> <bonus>.
+
+        ``bonus`` is the recipe's ``boundary_bonus_weight``, given to
+        ``BFA(boundary_bonus_weight=...)``, or "-" when the recipe sets none
+        and BFA uses its own default for the model.
+        """
+        bonus = self.params.get("boundary_bonus_weight")
         return [str(self.params.get("preset", "en-us")),
                 str(self.params.get("device", "cuda")),
-                str(self.params.get("nonspeech", "drop"))]
+                str(self.params.get("nonspeech", "drop")),
+                "-" if bonus is None else repr(float(bonus))]

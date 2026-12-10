@@ -7,6 +7,26 @@ be compared only when no such change lies between them.
 
 ## [Unreleased]
 
+### Added
+
+- **BFA files its maker's statement.** `evals/aligners/bfa/data_use.yaml`
+  answers the training-data questions for 2.2.0, and `bfa` leaves the
+  checker's `NO_STATEMENT` list.
+
+### Changed
+
+- **BFA moves from 2.1.0 to 2.2.0, and its rows move with it.** 2.2.0 adds a
+  VAD to the decoder, on by default. It penalises the text's phones on frames
+  it calls non-speech, and it extends a phone's end over speech it hears before
+  a pause. 2.2.0 also decodes segments over 300 s in windows, and keeps contractions
+  whole for the ph66 models such as CUPE-3-en ("don't" had been read as "don" plus the letter t).
+  The `bfa` row still runs CUPE-3-en with `nonspeech: drop`, and now
+  turns BFA's onset bonus off with the recipe's new `boundary_bonus_weight: 0`,
+  passed to `BFA(boundary_bonus_weight=...)`; BFA's default is 15. The
+  `bfa_on_qwen3asr` recipe runs the same settings.
+  `bfa_mbfa_latin` keeps BFA's defaults. All three use the same environment,
+  so they move to 2.2.0 together. No other row moves.
+
 ## [2.2.0] - 2026-12-07
 
 This release changes how the label-checked boundary F1 pairs boundaries. If you

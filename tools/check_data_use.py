@@ -37,7 +37,7 @@ STATEMENT = ("To the best of my knowledge these answers are true for the version
 #: alone. Remove a name when its maker files data_use.yaml, so the list only shrinks.
 NO_STATEMENT = {
     # evals/aligners
-    "bfa", "charsiu", "crisperwhisper_fa", "elevenlabs_fa", "falcon", "fusealign_hub",
+    "charsiu", "crisperwhisper_fa", "elevenlabs_fa", "falcon", "fusealign_hub",
     "maps", "mfa", "mms_fa", "nemo_fa", "neufa", "nyra_fa", "olign", "olign_v1",
     "pocketsphinx", "qwen3_fa", "rumblex", "stable_ts", "torchaudio_fa", "unity2", "whisperx",
     # evals/timestamp_asrs

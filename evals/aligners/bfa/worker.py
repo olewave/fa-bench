@@ -9,7 +9,7 @@ Protocol (fabench/aligners/subprocess_aligner.py):
     in : {"item_id":…, "audio_path":…, "transcript":…}
     out: {"item_id":…, "words":[[t,s,e,conf],…], "phones":[[t,s,e,conf],…]}
 
-    argv: worker.py <jobs> <model|-> <preset> <device> [<nonspeech>]
+    argv: worker.py <jobs> <model|-> <preset> <device> [<nonspeech>] [<bonus>]
 
 Mode A only: BFA is text-driven and phonemizes the transcript itself (espeak-ng
 for the ph66 models such as CUPE-3-en, a ByT5 G2P for the std/mbfa models), so
@@ -19,12 +19,16 @@ there is no phone_seq to supply. Phone labels are IPA -- the adapter declares
 `model` is a BFA model name (CUPE-3-en, mbfa-latin, ...); "-" takes the one the
 preset picks. 2.x defaults the en-us preset to the std set on mbfa-latin.
 
-`nonspeech` decides what happens to the entries 2.1.0 adds to cover gaps the
-text does not (clip edges, pauses between words). They are marked
+`nonspeech` decides what happens to the entries BFA (from 2.1.0) adds to cover
+gaps the text does not (clip edges, pauses between words). They are marked
 `inserted: true`, belong to no word and are labelled SIL or noise from the
-audio's energy. "drop" (default) removes them, leaving every phone of the
+audio (2.2.0 also labels breath, when its `vad_breath` is on; it is off by
+default). "drop" (default) removes them, leaving every phone of the
 transcript plus the SIL the transcript's punctuation asked for, as 2.0 gave.
 "sil" keeps them, all labelled SIL. BFA's own evaluation scores neither kind.
+
+`bonus` is the onset bonus weight, given to `BFA(boundary_bonus_weight=...)`;
+0 turns the bonus off. "-" leaves BFA's own default for the model.
 
 The model is loaded ONCE for the batch.
 """
@@ -59,6 +63,7 @@ def main(argv: list[str]) -> int:
     nonspeech = argv[4] if len(argv) > 4 else "drop"
     if nonspeech not in ("drop", "sil"):
         raise SystemExit(f"bfa worker: nonspeech must be drop or sil, got {nonspeech!r}")
+    bonus = float(argv[5]) if len(argv) > 5 and argv[5] not in ("-", "") else None
 
     import torch
     from bournemouth_aligner import BFA
@@ -71,7 +76,8 @@ def main(argv: list[str]) -> int:
     device = device if (device.startswith("cuda")
                         and torch.cuda.is_available()) else "cpu"
     # warn_level=0: BFA prints nothing, so stdout carries only the records.
-    al = BFA(preset=preset, model_name=model, device=device, warn_level=0)
+    al = BFA(preset=preset, model_name=model, device=device, warn_level=0,
+             boundary_bonus_weight=bonus)
     sr = al.sample_rate
 
     with open(jobs_path) as f:

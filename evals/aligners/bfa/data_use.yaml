@@ -1,0 +1,58 @@
+# The maker's statement of training and tuning data for one leaderboard row.
+# Copy this file into the row's folder as data_use.yaml, fill in every field,
+# and send it in the pull request that adds or updates the row. The row's folder
+# is evals/aligners/<system>/ on Track 1 or evals/timestamp_asrs/<system>/ on
+# Track 2. docs/rules/data_use.md says what each question means. CI checks the
+# file with tools/check_data_use.py, which you can also run before you push.
+
+system: "BFA"
+version: "2.2.0"
+maker: "Abdul Rehman (@tabahi)"
+filled_by: "Abdul Rehman (@tabahi)"
+date: "2026-12-09"
+
+# Every public source the answers rely on, under a short name of your choice.
+# Write "this file" when no public source exists yet.
+sources:
+  model_card: "https://huggingface.co/Tabahi/CUPE-3-en"
+  repo: "https://github.com/speech-industry/bournemouth-forced-aligner"
+  paper: "https://arxiv.org/abs/2509.23147"
+
+# One entry per FA-Bench dataset the row is scored on, named by its folder under
+# datasets/languages/. Answer every dataset of each language the row runs in,
+# so an English row answers en/timit and en/buckeye, and a Japanese-only row
+# answers only the ja/... datasets. Each question gets one answer, "yes", "no"
+# or "not disclosed".
+#   train          Was the train split used for training? That is allowed.
+#   dev            Was the dev split used for training? Tuning on dev is allowed.
+#   test_training  Was the test split used for training?
+#   test_tuning    Did a score or an output on the test split help choose
+#                  anything in the release?
+# Every "yes" and "no" names a source from the list above. A "yes" also says
+# which files, e.g. files: "all of core_test.list". Add note: "..." for anything
+# a reader needs.
+# A dataset you never used at all takes one line for all four questions, with a
+# source that lists your training data, e.g.
+#   en/buckeye: {answer: "no", source: model_card}
+datasets:
+  en/timit:
+    train:         {answer: "no", source: model_card, note: "CUPE-3-en was trained on LibriSpeech and MLS only. The card says TIMIT was never trained on."}
+    dev:           {answer: "no", source: model_card}
+    test_training: {answer: "no", source: model_card}
+    test_tuning:   {answer: "no", source: model_card, note: "The model card's tune half, 400 TIMIT clips on which the decoder was picked, comes from TIMIT's TRAIN folder, which is FA-Bench's train.list. CUPE-3-en ran for one epoch, so no checkpoint was picked."}
+  en/buckeye:      {answer: "no", source: model_card, note: "CUPE-3-en was trained on LibriSpeech and MLS only. The BFA README reports Buckeye scores as evaluation."}
+
+# Every setting chosen by a score, with the data the score came from. Keep the
+# list empty when no setting was chosen that way. For example,
+#   - {setting: beam width, value: "10", chosen_on: [en/timit/dev, en/buckeye/dev],
+#      score: word boundary F1 at 20 ms, source: model_card}
+# The recipe's nonspeech: drop and boundary_bonus_weight: 0 are the maker's
+# choices. No FA-Bench score chose either (see evals/aligners/bfa/config.yaml).
+# The decoder below was picked on clips from TIMIT's TRAIN folder.
+settings_chosen:
+  - {setting: CUPE-3-en decoder, value: "min 6 + soft 10 frames, log-mel onset bonus 30.0", chosen_on: [en/timit/train],
+     score: "phone boundary F1 at 25 ms on the card's TIMIT tune half", source: model_card}
+
+statement: >-
+  To the best of my knowledge these answers are true for the version above.
+  I will update this file when a new version changes them.
