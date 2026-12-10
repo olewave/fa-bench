@@ -46,7 +46,7 @@ reads the same one.
 
 ## Changes
 
-- **1.3.0, 9 December 2026**. Rule 8 also keeps two reruns of one place at least 20 days apart. It applies to pull requests opened after this date.
+- **1.3.0, 9 December 2026** ([#52](https://github.com/olewave/fa-bench/pull/52)). Rule 8 also keeps two reruns of one place at least 20 days apart. It applies to pull requests opened after this date.
 - **1.2.0, 8 December 2026** ([#47](https://github.com/olewave/fa-bench/pull/47)). A smaller size is its own system only when its rank range overlaps the largest size's. Rule 4 runs one setting on every test set and condition. The examples are made up.
 - **1.1.0, 8 December 2026** ([#46](https://github.com/olewave/fa-bench/pull/46)). Rule 8, one update per place each month, and the Maker term.
 - **1.0.1, 8 December 2026** ([#45](https://github.com/olewave/fa-bench/pull/45)). Rules 6 and 7 describe each answer as the board shows it.
