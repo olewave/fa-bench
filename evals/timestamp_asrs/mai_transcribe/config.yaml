@@ -1,0 +1,45 @@
+# MAI-Transcribe-2.5 (Microsoft AI). TRACK 2, ONE STEP, WORD TIER, COMMERCIAL.
+#
+# It runs on Azure Speech's fast transcription endpoint, the one the azure
+# recipe calls with api: fast, picked by enhancedMode. So this recipe reuses
+# the azure adapter and its credentials: AZURE_SPEECH_STT_API_KEY (or
+# AZURE_SPEECH_API_KEY) and AZURE_SPEECH_ENDPOINT, from a Speech resource in a
+# region that serves MAI-Transcribe (centralindia, centralus, eastus,
+# northeurope, southeastasia, swedencentral, westeurope, westus, westus2).
+# https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe
+#
+# Word times come back as offsetMilliseconds and durationMilliseconds, the same
+# shape as plain fast transcription, so azure_parse reads them unchanged. The
+# timestamp grid is not documented, so frame_s is left to the azure class until
+# it is measured.
+#
+# Word text carries punctuation, as with the plain fast endpoint, and the
+# parser strips it at the word edges. Fast transcription applies inverse text
+# normalisation ("at 5" for "at five"), which the reference spells out, and
+# enhancedMode has no lexical form to ask for. That costs word accuracy, as it
+# does for ElevenLabs and Amazon.
+name: mai_transcribe
+adapter: azure
+access: commercial
+enabled: true
+modes: [A]
+granularity: [word]
+emits_confidence: true      # per phrase, as on the azure row
+params:
+  model: en-US
+  language: en-US
+  api: fast
+  # PINNED. MAI-Transcribe's docs and the REST reference use this version.
+  api_version: "2025-10-15"
+  enhanced_model: MAI-Transcribe-2.5
+  # verbatim keeps fillers and false starts, which TIMIT and Buckeye
+  # transcribe. clean would drop them.
+  transcribe_style: verbatim
+  endpoint: ""
+  diarize: false
+  # Default S0 quota is 600 requests a minute and 100 audio hours a day.
+  concurrency: 16
+  max_rpm: 600
+  timeout_s: 60
+  retries: 8
+  cache: true

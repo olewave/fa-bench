@@ -78,7 +78,7 @@ mismatch, since a `.so` is loaded once per process.
 | mms_fa, torchaudio_asr | share `aligners/torchaudio_fa/venv`, the same package |
 | whisperx_asr | shares `aligners/whisperx/venv` |
 | olign | none, a REST client of the hosted API |
-| assemblyai, aws, azure, deepgram, elevenlabs, elevenlabs_fa, google_stt, ibm, quebec, speechmatics | none, HTTPS from the shared venv |
+| assemblyai, aws, azure, deepgram, elevenlabs, elevenlabs_fa, google_stt, ibm, mai_transcribe, quebec, speechmatics | none, HTTPS from the shared venv |
 
 Each declares its own in `params.venv`, and `SubprocessAligner` refuses to
 load without it. They run in batches by construction, since a subprocess per
@@ -91,9 +91,10 @@ same misleading "No such file or directory".
 
 ## Commercial endpoints
 
-Eight timestamped ASRs are paid HTTPS services rather than checkpoints. They
+Nine timestamped ASRs are paid HTTPS services rather than checkpoints. They
 are `assemblyai`, `aws`, `azure`, `deepgram`, `elevenlabs`, `google_stt`,
-`ibm` and `speechmatics`. All of them are Track 2 rows on the word tier, wired
+`ibm`, `mai_transcribe` and `speechmatics`. `mai_transcribe` is Microsoft AI's
+MAI-Transcribe-2.5 on the Azure endpoint, so it runs through the `azure` adapter. All of them are Track 2 rows on the word tier, wired
 through `fabench/timestamp_asrs/cloud/` with **no vendor SDK and no venv**. Eight dependency trees would undo the isolation above, the GPU host
 has no PyPI route, and every one of these APIs is plain HTTPS and JSON that
 `urllib` can speak.

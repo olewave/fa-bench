@@ -1095,6 +1095,17 @@ def _azure_fast(blob: bytes, path: str, model: str, opts: dict, key: str,
         # this API, only this one.
         "profanityFilterMode": opts.get("profanity_filter_mode") or "None",
     }
+    if opts.get("enhanced_model"):
+        # Microsoft AI's MAI-Transcribe models answer on this same endpoint,
+        # picked by enhancedMode. Word times are off by default there, and
+        # verbatim keeps fillers and false starts, which the corpora transcribe.
+        # MAI documents no profanity option, so none is sent.
+        del definition["profanityFilterMode"]
+        definition["enhancedMode"] = {
+            "enabled": True,
+            "model": opts["enhanced_model"],
+            "modelOptions": {"timestamps": "word",
+                             "transcribeStyle": opts.get("transcribe_style") or "verbatim"}}
     if opts.get("diarize"):
         definition["diarization"] = {"enabled": True,
                                      "maxSpeakers": int(opts.get("max_speakers", 2))}

@@ -125,6 +125,7 @@ DISPLAY = {
     # Azure selects by locale, not by a named checkpoint, so like Amazon
     # there is no model name to carry here.
     "azure": "Azure AI Speech",
+    "mai_transcribe": "MAI-Transcribe-2.5",
     # The pair is named by what differs, as the two NeMo-FA rows are.
     "google_stt_chirp2": "Google Chirp 2",
 
@@ -202,6 +203,7 @@ FAMILY = {
     "ibm": "proprietary",
     "aws": "proprietary",
     "azure": "proprietary",
+    "mai_transcribe": "proprietary",
     "google_stt_chirp2": "proprietary",
     "neufa": "attention",       # bidirectional attention (not evaluated)
     "bfa": "ctc",               # CUPE + CTC
@@ -311,6 +313,7 @@ PIPELINE = {
     "ibm": "one-step",
     "aws": "one-step",
     "azure": "one-step",
+    "mai_transcribe": "one-step",
     "google_stt_chirp2": "one-step",
 }
 

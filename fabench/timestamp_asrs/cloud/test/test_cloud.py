@@ -1201,6 +1201,33 @@ def test_azure_fast_sends_audio_in_the_request_and_pins_the_api_version(
     assert b'name="definition"' in seen["body"]
 
 
+def test_azure_enhanced_mode_asks_mai_for_verbatim_word_times(
+        audio, tmp_path, monkeypatch):
+    """MAI-Transcribe answers on the fast endpoint when enhancedMode names it."""
+    monkeypatch.setenv("AZURE_SPEECH_API_KEY", "k")
+    monkeypatch.setenv("AZURE_SPEECH_ENDPOINT", "https://r.cognitiveservices.azure.com")
+    seen = {}
+
+    def fake(url, **kw):
+        seen["body"] = kw["data"]
+        return {"phrases": [{"words": [
+            {"text": "uh,", "offsetMilliseconds": 40, "durationMilliseconds": 120}]}]}
+
+    monkeypatch.setattr(P, "request_json", fake)
+    a = A.AzureSpeech("mai_transcribe", {"cache_dir": str(tmp_path / "c"),
+                                         "api": "fast", "api_version": "2025-10-15",
+                                         "enhanced_model": "MAI-Transcribe-2.5"})
+    a.load()
+    out = a.align(audio)
+    assert [(w.label, w.start, w.end) for w in out.words] == [("uh", 0.04, 0.16)]
+    body = seen["body"].decode("latin-1")
+    d = json.loads(body.split('name="definition"')[1].split("\r\n\r\n", 1)[1].split("\r\n--")[0])
+    assert d["enhancedMode"] == {"enabled": True, "model": "MAI-Transcribe-2.5",
+                                 "modelOptions": {"timestamps": "word",
+                                                  "transcribeStyle": "verbatim"}}
+    assert "profanityFilterMode" not in d
+
+
 @pytest.mark.parametrize("given", [
     "https://r.cognitiveservices.azure.com",
     "https://r.cognitiveservices.azure.com/",
