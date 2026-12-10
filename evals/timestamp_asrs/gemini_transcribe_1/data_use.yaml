@@ -1,0 +1,23 @@
+system: "Gemini Transcribe 1"
+version: "gemini-transcribe-1, Gemini API v1beta, released 2026-12-10"
+maker: "Google DeepMind"
+filled_by: "Wei Chu (@weiwchu), Olewave, from Google's public pages, until Google files its own"
+date: "2026-12-10"
+
+# Google's launch post reports word error rates on Artificial Analysis, Voice
+# Arena, SVQ and FLEURS, but says nothing about the model's training data, and
+# no page we read names TIMIT, Buckeye or excluding test sets. So every answer
+# below is "not disclosed".
+sources:
+  announcement: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+  docs: "https://ai.google.dev/gemini-api/docs/audio"
+
+datasets:
+  en/timit: {answer: "not disclosed"}
+  en/buckeye: {answer: "not disclosed"}
+
+settings_chosen: []
+
+statement: >-
+  To the best of my knowledge these answers are true for the version above.
+  I will update this file when a new version changes them.

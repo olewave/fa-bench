@@ -1258,6 +1258,76 @@ def _qs(d: dict) -> str:
     return urlencode({k: v for k, v in d.items() if v not in (None, "")})
 
 
+# --------------------------------------------------------------------------
+# Gemini 3.5 Transcribe -- the Interactions API, audio inline as base64.
+# --------------------------------------------------------------------------
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
+
+
+def gemini_call(blob: bytes, path: str, model: str, opts: dict, key: str,
+                timeout_s: float, retries: int) -> dict:
+    """VERBATIM mode with word timestamps. The other mode, "smart", removes
+    disfluencies and formats the text, and Google documents it as incompatible
+    with timestamps. Verbatim is also the raw-words choice every other provider
+    here makes. Utterances are seconds long, so the audio goes inline rather
+    than through the Files API, which would add an upload and a delete per item.
+    """
+    mode = {"type": "verbatim", "timestamp_granularities": ["word"]}
+    tc: dict = {"mode": mode}
+    if opts.get("language"):
+        tc["language_codes"] = [str(opts["language"])]
+    body = {"model": model,
+            "input": [{"type": "audio", "mime_type": content_type(path),
+                       "data": base64.b64encode(blob).decode()}],
+            "generation_config": {"transcription_config": tc},
+            "store": False}
+    headers = {"x-goog-api-key": key}
+    _note("endpoint", GEMINI_URL)
+    _note("api_version", "v1beta")
+    r = post_json(GEMINI_URL, body, headers, timeout_s=timeout_s, retries=retries)
+    # The status enum includes queued and in_progress. A unary request should
+    # come back completed, and if one does not, it is fetched again until it does.
+    t_end = time.monotonic() + timeout_s
+    while r.get("status") in ("queued", "in_progress") and r.get("id"):
+        if time.monotonic() > t_end:
+            raise CloudASRError(f"gemini: still {r.get('status')} after {timeout_s:.0f} s")
+        time.sleep(float(opts.get("poll_interval_s") or 1.0))
+        _bump("n_polls")
+        r = request_json(f"{GEMINI_URL.rsplit('/', 1)[0]}/{r['id']}",
+                         headers=headers, timeout_s=timeout_s, retries=retries)
+    if r.get("status") not in (None, "completed"):
+        raise CloudASRError(f"gemini: status {r.get('status')!r}: "
+                            f"{json.dumps(r)[:200]}")
+    return r
+
+
+def gemini_parse(r: dict, model: str, opts: dict) -> tuple[list[Word], dict]:
+    """`steps[].content[].annotations[]` of type word_info, offsets as "0.100s".
+
+    No confidence is documented, so none is reported.
+    """
+    words: list[Word] = []
+    text = ""
+    for step in r.get("steps") or []:
+        for c in step.get("content") or []:
+            if c.get("type") != "text":
+                continue
+            text += str(c.get("text") or "")
+            for a in c.get("annotations") or []:
+                if a.get("type") != "word_info":
+                    continue
+                words.append([str(a.get("text") or ""), _gtime(a.get("start_offset")),
+                              _gtime(a.get("end_offset")), None])
+    if not words and text.strip():
+        # Same spend guard as Google's: words without times are an empty row.
+        raise CloudASRError(f"gemini: got a transcript but no word_info "
+                            f"annotations, so timestamps did not take. "
+                            f"Transcript was: {text.strip()[:80]!r}")
+    return words, {"api_model": r.get("model") or model, "interaction_id": r.get("id")}
+
+
+
+
 def host_for(provider: str, opts: dict) -> str:
     """The host a provider's calls go to, for the connection-baseline probe.
 
@@ -1281,6 +1351,7 @@ def host_for(provider: str, opts: dict) -> str:
             "elevenlabs": "api.elevenlabs.io",
             "elevenlabs_fa": "api.elevenlabs.io",
             "quebec": "quebec.yarn.so",
+            "gemini": "generativelanguage.googleapis.com",
             "olign_v1": "api.olewave.com",
             "speechmatics": "asr.api.speechmatics.com"}.get(provider, "")
 
@@ -1334,4 +1405,7 @@ PROVIDERS = {
               ("AZURE_STT_API_KEY", "AZURE_STT_API_KEY1", "AZURE_STT_API_KEY2",
                "AZURE_SPEECH_STT_API_KEY", "AZURE_SPEECH_API_KEY",
                "AZURE_SPEECH_KEY")),
+    # An AI Studio key, not the Cloud Speech key: Google issues them apart.
+    "gemini": (gemini_call, gemini_parse, "gemini-3.5-transcribe",
+               ("GEMINI_STT_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY")),
 }

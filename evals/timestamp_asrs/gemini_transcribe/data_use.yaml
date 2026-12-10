@@ -1,0 +1,26 @@
+system: "Gemini 3.5 Transcribe"
+version: "gemini-3.5-transcribe, public preview, Gemini API"
+maker: "Google DeepMind"
+filled_by: "Wei Chu (@weiwchu), Olewave, from Google's public pages, until Google files its own"
+date: "2026-12-09"
+
+# The Gemini 3.5 Audio model card says the model is based on Gemini 3 Pro and
+# sends readers to that card for training data. The Gemini 3 Pro card describes
+# the data in general terms and names no speech corpus, and neither card nor the
+# evaluation note mentions TIMIT, Buckeye or excluding test sets. So every
+# answer below is "not disclosed".
+sources:
+  model_card: "https://deepmind.google/models/model-cards/gemini-3-5-audio/"
+  base_model_card: "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Model-Card.pdf"
+  evaluation: "https://storage.googleapis.com/deepmind-media/gemini/gemini_3-5_transcribe_model_evaluation.pdf"
+  docs: "https://ai.google.dev/gemini-api/docs/transcribe"
+
+datasets:
+  en/timit: {answer: "not disclosed"}
+  en/buckeye: {answer: "not disclosed"}
+
+settings_chosen: []
+
+statement: >-
+  To the best of my knowledge these answers are true for the version above.
+  I will update this file when a new version changes them.

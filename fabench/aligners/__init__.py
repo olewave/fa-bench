@@ -71,6 +71,7 @@ _REGISTRY = {
     "ibm": "fabench.timestamp_asrs.cloud:IBMWatson",
     "aws": "fabench.timestamp_asrs.cloud:AWSTranscribe",
     "azure": "fabench.timestamp_asrs.cloud:AzureSpeech",
+    "gemini": "fabench.timestamp_asrs.cloud:GeminiTranscribe",
     "olign_v1_asr": "fabench.timestamp_asrs.cloud:OlignV1ASR",
     "neufa": "fabench.aligners.neufa:NeuFA",
     # Phone tier, mode B only -- its English path requires the phone

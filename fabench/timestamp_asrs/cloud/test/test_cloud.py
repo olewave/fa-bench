@@ -1481,3 +1481,90 @@ def test_data_opt_out_reaches_deepgram_and_ibm_and_leaves_the_cache_key(audio, t
     ibm.load()
     ibm.align(audio)
     assert seen[-1][1]["X-Watson-Learning-Opt-Out"] == "true"
+
+
+def test_gemini_reads_word_info_and_asks_for_verbatim(audio, tmp_path, monkeypatch):
+    seen = {}
+
+    def fake(url, payload, headers, **kw):
+        seen.update(url=url, payload=payload, headers=headers)
+        return {"id": "interactions/x", "status": "completed", "steps": [
+            {"type": "model_output", "content": [{"type": "text", "text": "hello world",
+             "annotations": [
+                 {"type": "word_info", "text": "hello", "start_offset": "0.100s",
+                  "end_offset": "0.450s"},
+                 {"type": "word_info", "text": "world", "start_offset": "0.500s",
+                  "end_offset": "0.850s"}]}]}]}
+
+    monkeypatch.setattr(P, "post_json", fake)
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    out = _make(A.GeminiTranscribe, tmp_path, monkeypatch, language="en-US").align(audio)
+    assert [(w.label, w.start, w.end) for w in out.words] == [
+        ("hello", 0.1, 0.45), ("world", 0.5, 0.85)]
+    tc = seen["payload"]["generation_config"]["transcription_config"]
+    assert tc["mode"] == {"type": "verbatim", "timestamp_granularities": ["word"]}
+    assert tc["language_codes"] == ["en-US"]
+    assert seen["payload"]["input"][0]["mime_type"] == "audio/wav"
+    assert seen["headers"] == {"x-goog-api-key": "k"}
+
+
+def test_gemini_without_word_info_fails_loudly():
+    r = {"status": "completed", "steps": [{"content": [{"type": "text", "text": "hi"}]}]}
+    with pytest.raises(P.CloudASRError, match="no word_info"):
+        P.gemini_parse(r, "m", {})
+
+
+def test_gemini_does_not_take_the_cloud_speech_key(tmp_path, monkeypatch):
+    for n in ("GEMINI_STT_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY"):
+        monkeypatch.delenv(n, raising=False)
+    monkeypatch.setenv("GOOGLE_STT_API_KEY", "k")
+    with pytest.raises(AlignerError, match="GEMINI_STT_API_KEY"):
+        A.GeminiTranscribe("gemini", {"cache": False}).load()
+
+
+def test_a_daily_quota_429_fails_at_once_instead_of_sleeping(monkeypatch):
+    """Gemini answers a spent daily quota with 429 and Retry-After of hours.
+    It must raise straight away, and the adapter must read it as exhausted."""
+    import urllib.error
+
+    from fabench.timestamp_asrs.cloud import http as H
+
+    body = (b'{"error":{"message":"Rate limit exceeded for model gemini-3.5-transcribe '
+            b'(limit: 10000 requests per day on Tier 2)."}}')
+
+    def fake_urlopen(req, timeout=None):
+        raise urllib.error.HTTPError(req.full_url, 429, "too many",
+                                     {"Retry-After": "30278"}, io.BytesIO(body))
+
+    slept = []
+    monkeypatch.setattr(H.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(H.time, "sleep", slept.append)
+    with pytest.raises(H.CloudASRError) as e:
+        H.request_json("https://x", retries=5)
+    assert slept == []
+    assert A._exhausted(e.value) is not None
+
+
+def test_a_cloudflare_520_is_retried(monkeypatch):
+    """A 520 from a Cloudflare-fronted API is transient and must be retried."""
+    import urllib.error
+
+    from fabench.timestamp_asrs.cloud import http as H
+
+    n = {"i": 0}
+
+    class R(io.BytesIO):
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+
+    def fake_urlopen(req, timeout=None):
+        n["i"] += 1
+        if n["i"] == 1:
+            raise urllib.error.HTTPError(req.full_url, 520, "origin error", {},
+                                         io.BytesIO(b"error code: 520\n"))
+        return R(b'{"ok":true}')
+
+    monkeypatch.setattr(H.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(H.time, "sleep", lambda s: None)
+    assert H.request_json("https://x", retries=3) == {"ok": True}
+    assert n["i"] == 2

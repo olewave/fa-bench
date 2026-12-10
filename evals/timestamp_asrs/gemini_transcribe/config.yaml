@@ -1,0 +1,30 @@
+# Gemini 3.5 Transcribe. TRACK 2, ONE STEP, WORD TIER, COMMERCIAL.
+#
+# CREDENTIAL: GEMINI_STT_API_KEY (or GEMINI_API_KEY, GOOGLE_API_KEY), an AI
+# Studio key, from the environment or .fabench.env. GOOGLE_STT_API_KEY is a
+# Cloud Speech key for the google_stt recipe and is not read here.
+#
+# VERBATIM MODE. Google's "smart" mode removes disfluencies and formats the
+# text, and is documented as incompatible with word timestamps, so verbatim is
+# both the raw-words choice and the only one that returns times. Google warns
+# that turning word timestamps on lowers recognition accuracy, so this row's
+# WER is the WER with timestamps on, which is the configuration being scored.
+#
+# The model is in public preview as of 2026-10-15, and Google may change it
+# under the same name. See evals/timestamp_asrs/deepgram/config.yaml for why
+# `access: commercial`.
+name: gemini
+adapter: gemini
+access: commercial
+enabled: true
+modes: [A]
+granularity: [word]
+emits_confidence: false     # word_info annotations carry no confidence
+params:
+  model: gemini-3.5-transcribe
+  language: en-US
+  concurrency: 4
+  timeout_s: 180
+  retries: 5
+  cache: true
+  # max_calls: 50
