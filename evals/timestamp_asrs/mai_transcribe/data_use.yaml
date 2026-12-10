@@ -2,11 +2,13 @@ system: "MAI-Transcribe-2.5"
 version: "MAI-Transcribe-2.5, Azure Speech api-version 2025-10-15"
 maker: "Microsoft AI"
 filled_by: "Wei Chu (@weiwchu), Olewave, from Microsoft's public pages, until Microsoft AI files its own"
-date: "2026-12-09"
+date: "2026-12-10"
 
-# Microsoft's public pages describe the model and its API but say nothing about
-# its training data, so every answer below is "not disclosed". The 2.5 model
-# card PDF was not published at the expected address on 2026-12-09, and the
+# The Foundry catalog says the MAI models "are trained from scratch with zero
+# distillation on enterprise-grade, commercially licensed data" (Overview,
+# read 2026-12-10). It names no dataset, and TIMIT and Buckeye are licensed
+# corpora, so every answer below is "not disclosed". The 2.5 model card PDF
+# was not published at the expected address on 2026-12-09, and the
 # MAI-Transcribe-2 card names no training data either.
 sources:
   announcement: "https://microsoft.ai/news/mai-transcribe-2-5"
