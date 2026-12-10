@@ -1,6 +1,6 @@
 # FA-Bench board rules
 
-Version 1.2.0. 8 December 2026.
+Version 1.3.0. 9 December 2026.
 
 These rules decide which systems hold a row on the [FA-Bench leaderboard](https://olewave.com/en/leaderboard/fa-bench). They apply to every maker in the same way, for open and hosted systems alike. The [pre-release rules](prerelease_rules.md) cover scoring a model before its launch.
 
@@ -37,7 +37,7 @@ The board is free and will stay free. Before a row goes on it, we check how the 
 6. **Every row answers four training-data questions.** Was FA-Bench's test set used for training? Was it used for tuning? Was its dev set used for training? Was its train set used for training? Answer them for each dataset in `data_use.yaml` in your row's folder, copied from [the template](templates/data_use.yaml). [`data_use.md`](data_use.md) says what each question means, and CI checks the file. The board shows each answer with its source, and asks each question the other way round, so a clean system reads Yes there. Your `no` shows as a green Yes, your `yes` as a yellow No, and `not disclosed` as an orange Unstated. [`data_use.md`](data_use.md) gives the full mapping. A missing answer shows as Unstated, so telling us never costs you more than staying silent. Every answer is the maker's own statement. We check it against the maker's public papers, model cards, code and configs, and the board shows what we find. The board links each answer to its source, so the maker stands behind it in public. If a later source contradicts an answer, the board changes it and says why. For example, a model card that says TIMIT was used without naming the files gives `not disclosed`, which the board shows as Unstated. For example, an aligner whose decoder settings were chosen partly on TIMIT core test audio answers `yes` to the tuning question, a yellow No on the board.
 
 7. **Tune on the dev sets.** From December 2026, we ask every row that joins or updates to choose its settings without FA-Bench's test sets. The dev sets are there for tuning, listed in [`timit/split/dev.list`](../../datasets/languages/en/timit/split/dev.list) and [`buckeye/split/dev.list`](../../datasets/languages/en/buckeye/split/dev.list) under `datasets/languages/en/`. If a setting was chosen on test audio, we ask you to choose it again on the dev sets. When the dev sets pick the same value, report the sweep in the PR, and the answer becomes `no`, a green Yes on the board. Until then the row keeps its rank, and its test-tuning answer is `yes`, which the board shows as a yellow No under Tuning free of test data. Rows whose choices came before FA-Bench drew its split keep their answers, and we don't ask them to choose again. For example, NeuFA and MAPS made their choices in 2022 and 2023.
-8. **One update per place each month.** Each rerun takes us real time, and we would rather spend it on new models than on a stream of small updates to the same one. So we rerun at most one pull request per maker for each place in a calendar month. A later PR for the same place waits in order for the next month, so nothing is turned away. A fix that we ask for in a review, or a rerun that failed on our side, doesn't count. A maker with two places can update both in the same month.
+8. **One update per place each month.** Each rerun takes us real time, and we would rather spend it on new models than on a stream of small updates to the same one. So we rerun at most one pull request per maker for each place in a calendar month. Two reruns of the same place also sit at least 20 days apart, so a rerun on the 31st and another on the 1st can't both happen. A later PR for the same place waits in order for its turn, so nothing is turned away. A fix that we ask for in a review, or a rerun that failed on our side, doesn't count. A maker with two places can update both in the same month.
 
 ## Questions
 
@@ -46,6 +46,7 @@ reads the same one.
 
 ## Changes
 
+- **1.3.0, 9 December 2026**. Rule 8 also keeps two reruns of one place at least 20 days apart. It applies to pull requests opened after this date.
 - **1.2.0, 8 December 2026** ([#47](https://github.com/olewave/fa-bench/pull/47)). A smaller size is its own system only when its rank range overlaps the largest size's. Rule 4 runs one setting on every test set and condition. The examples are made up.
 - **1.1.0, 8 December 2026** ([#46](https://github.com/olewave/fa-bench/pull/46)). Rule 8, one update per place each month, and the Maker term.
 - **1.0.1, 8 December 2026** ([#45](https://github.com/olewave/fa-bench/pull/45)). Rules 6 and 7 describe each answer as the board shows it.
