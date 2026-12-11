@@ -1,0 +1,21 @@
+# NVIDIA Nemotron 3.5 Transcribe 30B-A4B, Track 2 word tier.
+# Word times from the model's own CTC timestamp head, through transformers, as the
+# model card's "Word timestamps and speaker diarization" example runs it. The
+# prompt, decoding and loop guardrail are the card's, see worker.py. BF16 weights,
+# about 62 GB, one 96 GB GPU.
+name: nemotron_transcribe
+adapter: nemotron_transcribe
+enabled: true
+modes: [A]
+granularity: [word]
+emits_confidence: false
+params:
+  venv: evals/timestamp_asrs/nemotron_transcribe/venv
+  worker: worker.py
+  model: nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B
+  timeout_s: null
+  env:
+    LD_LIBRARY_PATH: null
+    # the weights measured, also pinned in download_and_install.sh
+    NEMOTRON_REVISION: c889ab03f31f12d73b74227bc56f3d3b22ac1fa6
+    NEMOTRON_BATCH: "8"
