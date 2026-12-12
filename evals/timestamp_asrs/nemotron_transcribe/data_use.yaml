@@ -1,0 +1,27 @@
+system: "Nemotron 3.5 Transcribe"
+version: "NVIDIA-Nemotron-3.5-Transcribe-30B-A4B, BF16, Hugging Face revision c889ab0"
+maker: "NVIDIA"
+filled_by: "Wei Chu (@weiwchu), Olewave, from NVIDIA's public pages, until NVIDIA files its own"
+date: "2026-12-11"
+
+# The model card lists about forty public training sources and four licensed
+# corpora (Fisher, Switchboard, Wall Street Journal, SPGISpeech), and none of
+# them is TIMIT or Buckeye. The list says "including", though, and the mixture
+# also holds vendor data and internal derivative sets that the card doesn't
+# itemize. The technical report tests word timestamps on AMI, CALLHOME,
+# LibriSpeechMix and an internal set, and never names TIMIT or Buckeye either.
+# Neither document says how settings were chosen. So every answer below is
+# "not disclosed" until NVIDIA answers.
+sources:
+  model_card: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"
+  technical_report: "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf"
+
+datasets:
+  en/timit: {answer: "not disclosed"}
+  en/buckeye: {answer: "not disclosed"}
+
+settings_chosen: []
+
+statement: >-
+  To the best of my knowledge these answers are true for the version above.
+  I will update this file when a new version changes them.

@@ -153,6 +153,7 @@ DISPLAY = {
     "olign_v1_asr": "Olign 1.0",
     "quebec": "Yarn Quebec",
     "parakeet_tdt": "Parakeet-TDT",
+    "nemotron_transcribe": "Nemotron 3.5 Transcribe",
     "whisper3": "Whisper large-v3",
     "granite_speech_plus": "Granite Speech 4.1 Plus",
     # The row IS a cascade: Qwen3-ASR decodes, Qwen3-ForcedAligner-0.6B times
@@ -181,6 +182,7 @@ FAMILY = {
     "charsiu": "frame",         # wav2vec2 frame classifier + DP, 10 ms grid
     "maps": "frame",            # neural phone segmentor + interpolation
     "parakeet_tdt": "transducer",   # Token-and-Duration Transducer
+    "nemotron_transcribe": "ctc",   # speech LLM decodes, a CTC head on its encoder sets the times
     "whisper3": "attention",    # Whisper large-v3, cross-attention DTW times
     "granite_speech_plus": "attention",  # speech LLM, writes end-time tags as text
     "qwen3_asr": "attention",   # Qwen3-ASR, timed by Qwen3-ForcedAligner-0.6B
@@ -304,6 +306,7 @@ PIPELINE = {
     "torchaudio_asr": "one-step",   # CTC frame spans from the same decode
     "whisperx_asr": "two-step",     # Whisper decodes, wav2vec2 re-aligns its words
     "qwen3_asr": "two-step",        # decodes, then aligns with Qwen3-ForcedAligner
+    "nemotron_transcribe": "two-step",   # decodes, then its own CTC head force-aligns the words
     # The commercial endpoints return words and times from one request. Whether
     # a second stage runs server-side is not observable, so "one-step" here
     # means what the interface offers, which is also what a user gets.

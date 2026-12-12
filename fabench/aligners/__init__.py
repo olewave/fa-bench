@@ -47,6 +47,8 @@ _REGISTRY = {
     # so it is a genuine track-1 aligner, not an ASR in an aligner table.
     "crisperwhisper_fa": "fabench.aligners.crisperwhisper_fa:CrisperWhisperFA",
     "parakeet_tdt": "fabench.timestamp_asrs.parakeet_tdt:ParakeetTDT",
+    # Decodes with a speech LLM, then its own CTC head force-aligns the words.
+    "nemotron_transcribe": "fabench.timestamp_asrs.nemotron_transcribe:NemotronTranscribe",
     # Decodes its own words, then times them with Qwen3-ForcedAligner-0.6B
     # -- the same checkpoint scored as `qwen3_fa` in track 1.
     "qwen3_asr": "fabench.timestamp_asrs.qwen3_asr:Qwen3ASR",
