@@ -38,7 +38,7 @@ STATEMENT = ("To the best of my knowledge these answers are true for the version
 NO_STATEMENT = {
     # evals/aligners
     "charsiu", "crisperwhisper_fa", "elevenlabs_fa", "falcon", "fusealign_hub",
-    "maps", "mfa", "mms_fa", "nemo_fa", "neufa", "nyra_fa", "olign", "olign_v1",
+    "maps", "mfa", "mms_fa", "nemo_fa", "neufa", "olign", "olign_v1",
     "pocketsphinx", "qwen3_fa", "rumblex", "stable_ts", "torchaudio_fa", "unity2", "whisperx",
     # evals/timestamp_asrs
     "assemblyai", "aws_transcribe", "azure_speech", "crisperwhisper", "deepgram", "elevenlabs",
