@@ -21,12 +21,12 @@ datasets:
     train:         {answer: "yes", source: statement, files: "TIMIT TRAIN folder (FA-Bench train.list)", note: "The English model's training set includes TIMIT TRAIN, as transcribed audio, alongside AMI, ICSI, VCTK, Common Voice, LibriSpeech and other English speech."}
     dev:           {answer: "no", source: statement}
     test_training: {answer: "no", source: statement}
-    test_tuning:   {answer: "", source: ""}
+    test_tuning:   {answer: "no", source: statement}
   en/buckeye:
     train:         {answer: "no", source: statement, note: "Buckeye is not in the English training set."}
     dev:           {answer: "no", source: statement}
     test_training: {answer: "no", source: statement}
-    test_tuning:   {answer: "", source: ""}
+    test_tuning:   {answer: "no", source: "statement"}
 
 settings_chosen: []
 
