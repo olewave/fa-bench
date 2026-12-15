@@ -135,6 +135,10 @@ def check_maker(d):
         if not (isinstance(link, str) and (re.match(r"https?://\S+$", link) or link == "this file")):
             errs.append(f"sources.{name} must be a link or \"this file\", got {link!r}")
     datasets = _datasets(d, errs)
+    # A maker knows its own data, so its answers are yes or no. Not disclosed is for Olewave's
+    # files from public pages, or for a part the maker didn't build, named in a note.
+    # ponytail: "Olewave" in filled_by is taken on trust; the PR review sees who filed it.
+    by_maker = "olewave" not in str(d.get("filled_by", "")).lower()
     for key, splits in datasets.items():
         for s in QUESTIONS:
             a = splits[s]
@@ -146,6 +150,9 @@ def check_maker(d):
                 errs.append(f"{where}source must name one of sources ({', '.join(sources) or 'none'})")
             if ans == "yes":
                 _text(a, "files", where, errs)
+            if ans == "not disclosed" and by_maker and not str(a.get("note") or "").strip():
+                errs.append(f"{where}answer: a maker answers yes or no. Not disclosed needs a note naming "
+                            "the part whose data you can't see, such as another lab's base model")
     settings = d.get("settings_chosen") or []
     if not isinstance(settings, list):
         errs.append("settings_chosen must be a list")
