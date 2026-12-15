@@ -1,0 +1,35 @@
+# The checklist gate for outside pull requests that add or update a leaderboard row.
+#
+# tools/check_pr.py reads the description's checklist and score table, keeps one
+# comment that lists what is missing, and labels the PR waiting-on-maker until
+# nothing is. To make it BLOCK merges, mark `checklist` as a required status
+# check in the main ruleset. A skipped run (our own PRs) counts as passing.
+#
+# pull_request_target runs at once, before fork CI is approved, with a token
+# that can comment and label. So it checks out main (the default for this
+# event) and runs main's script. It must never check out or run the PR's code.
+
+name: pr-checklist
+
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+# One run per PR at a time, so two quick edits can't post two comments.
+concurrency:
+  group: pr-checklist-${{ github.event.pull_request.number }}
+
+jobs:
+  checklist:
+    if: ${{ !contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association) }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check_pr.py
+        env:
+          GH_TOKEN: ${{ github.token }}

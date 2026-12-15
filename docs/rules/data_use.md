@@ -115,6 +115,9 @@ and `main` only merges when `test` passes.
   for a language covers every dataset the board scores in it. Every answer is one of the three values. Every Yes and No
   names a source, and every Yes names its files. A setting chosen on a test split needs a Yes in that dataset's
   `test_tuning` answer. The statement keeps the template's words.
+- A file filled by the maker answers yes or no. Not disclosed needs a note that names the part whose data the maker
+  can't see, such as another lab's base model. Files Olewave fills from public pages, with Olewave in `filled_by`, may
+  answer Not disclosed without a note.
 - Rows without a maker's statement are listed in the checker's `NO_STATEMENT` set. They are the rows on the board before
   the rule, and rows Olewave adds for makers who file none. Their answers rest on Olewave's review alone. A name leaves
   the list when its maker files `data_use.yaml`.

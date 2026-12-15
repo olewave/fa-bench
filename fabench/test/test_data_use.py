@@ -22,7 +22,8 @@ FILLED = {
                      "dev": {"answer": "no", "source": "model_card"},
                      "test_training": {"answer": "no", "source": "pr"},
                      "test_tuning": {"answer": "no", "source": "pr"}},
-        "en/buckeye": {q: {"answer": "not disclosed"} for q in ("train", "dev", "test_training", "test_tuning")},
+        "en/buckeye": {q: {"answer": "not disclosed", "note": "The base model's maker lists no data."}
+                       for q in ("train", "dev", "test_training", "test_tuning")},
     },
     "settings_chosen": [{"setting": "beam", "value": 10, "chosen_on": ["en/timit/dev"],
                          "score": "word boundary F1 at 20 ms", "source": "pr"}],
@@ -70,3 +71,9 @@ def test_new_row_without_a_file_fails(tmp_path):
     (tmp_path / "evals/aligners/toy/en").mkdir(parents=True)  # test output, no config.yaml
     errs = cdu.check_repo(tmp_path)
     assert len(errs) == 1 and errs[0].startswith("evals/aligners/new_aligner: a new row needs data_use.yaml")
+
+
+def test_a_maker_answers_yes_or_no():
+    d = {**FILLED, "datasets": {**FILLED["datasets"], "en/buckeye": {"answer": "not disclosed"}}}
+    assert any("a maker answers yes or no" in e for e in cdu.check_maker(d))
+    assert cdu.check_maker({**d, "filled_by": "Wei Chu (@weiwchu), Olewave, from public pages"}) == []
