@@ -1,0 +1,34 @@
+# Closes an outside pull request that has waited on its maker for 21 days.
+#
+# Only PRs labelled waiting-on-maker count, the label tools/check_pr.py sets
+# while the checklist misses something. Issues are never touched.
+
+name: stale
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/stale@v9
+        with:
+          only-pr-labels: waiting-on-maker
+          days-before-issue-stale: -1
+          days-before-issue-close: -1
+          days-before-pr-stale: 14
+          days-before-pr-close: 7
+          stale-pr-label: stale
+          stale-pr-message: >-
+            This pull request has waited 14 days on the items in the checklist comment. It closes in
+            7 days unless there is new activity on it. Reopening it later is welcome.
+          close-pr-message: >-
+            Closed after 21 days waiting on the checklist. Reopen it, or open a new pull request,
+            once the items are in place.

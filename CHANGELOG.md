@@ -9,6 +9,16 @@ be compared only when no such change lies between them.
 
 ### Added
 
+- **A bot checks outside pull requests that add or update a row.** The
+  `pr-checklist` workflow runs `tools/check_pr.py` from `main`, never the
+  pull request's code. It keeps one comment that lists unticked boxes and a
+  missing clean test score, and labels the PR `waiting-on-maker` until nothing
+  is missing. The `stale` workflow closes a PR that keeps the label for 21 days.
+  Board rules 1.4.0 describe it.
+- **A maker answers yes or no.** `tools/check_data_use.py` rejects a maker's
+  Not disclosed without a note naming the part whose data the maker can't see.
+  Files Olewave fills from public pages keep Not disclosed.
+
 - **BFA files its maker's statement.** `evals/aligners/bfa/data_use.yaml`
   answers the training-data questions for 2.2.0, and `bfa` leaves the
   checker's `NO_STATEMENT` list.
