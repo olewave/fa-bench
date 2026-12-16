@@ -41,3 +41,11 @@ def test_a_recipe_pins_its_hugging_face_model():
     assert len(unpinned({"evals/aligners/x/config.yaml": hf})) == 1
     assert unpinned({"evals/aligners/x/config.yaml": hf + "revision: a4d58de4\n"}) == []
     assert unpinned({"evals/aligners/x/config.yaml": "model: pretrained_models/x.pt\nmodel: en-US\n"}) == []
+
+
+def test_two_recipes_need_a_board_setting():
+    body = TEMPLATE.replace("- [ ]", "- [x]") + SCORES
+    two = ["evals/aligners/x/config.yaml", "evals/aligners/x/exps/robust/config.yaml"]
+    assert any("Board setting" in i for i in cp.missing(body, two))
+    assert cp.missing(body.replace("Board setting: <!--", "Board setting: robust <!--"), two) == []
+    assert cp.missing(body, two[:1]) == []   # one recipe, nothing to name
