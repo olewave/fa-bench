@@ -15,6 +15,10 @@ be compared only when no such change lies between them.
   missing clean test score, and labels the PR `waiting-on-maker` until nothing
   is missing. The `stale` workflow closes a PR that keeps the label for 21 days.
   Board rules 1.4.0 describe it.
+- **The bot checks that a recipe pins its Hugging Face model.** A recipe the
+  pull request adds or changes that loads a model by its Hugging Face id needs a
+  `revision:`, so a rerun loads the same weights. The bot reads each changed
+  `config.yaml` as text and runs nothing from it.
 - **A maker answers yes or no.** `tools/check_data_use.py` rejects a maker's
   Not disclosed without a note naming the part whose data the maker can't see.
   Files Olewave fills from public pages keep Not disclosed.
