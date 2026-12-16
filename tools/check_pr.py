@@ -7,7 +7,8 @@ The pr-checklist workflow runs this from main, never from the pull request, so
 it runs no code from a fork. It reads the PR's description and file list through
 the GitHub API. When a row folder changes, every box of the description's
 checklist must be ticked and the score table must hold a clean TIMIT or
-Buckeye test cell. The script keeps one comment on the PR that lists what is
+Buckeye test cell, and every recipe the PR adds or changes that loads a
+Hugging Face model must pin its `revision`. The script keeps one comment on the PR that lists what is
 missing, labels the PR waiting-on-maker until nothing is, and fails while
 anything is. The stale workflow closes a PR that keeps the label for 21 days.
 
@@ -27,6 +28,17 @@ LABEL = "waiting-on-maker"
 CHECKLIST = "## Adding or updating a leaderboard row?"
 SCORES = "## Your scores"
 RULES = "https://github.com/olewave/fa-bench/blob/main/docs/rules/board_rules.md"
+# a Hugging Face id, org/name, as a recipe's model; a local file (one with an extension) is no id
+HF_ID = re.compile(r"""^\s*(?:model|model_id|repo_id|hf_repo)\s*:\s*['"]?([A-Za-z0-9][\w.-]*/[\w.-]+?)['"]?\s*(?:#.*)?$""", re.M)
+FILE = re.compile(r"\.(pt|pth|ckpt|bin|tf|safetensors|onnx|nemo|zip)$")
+
+
+def unpinned(configs):
+    """Recipes, {path: text}, that name a Hugging Face model and no revision."""
+    return [f"`{p}` loads `{m}` from Hugging Face without a `revision:`. Pin the model's commit, so a rerun "
+            "loads the same weights." for p, t in sorted(configs.items())
+            for m in [x for x in HF_ID.findall(t) if not FILE.search(x)][:1]
+            if not re.search(r"^\s*revision\s*:\s*\S", t, re.M)]
 
 
 def _section(body, head):
@@ -39,8 +51,9 @@ def _section(body, head):
     return rest if j < 0 else rest[:j]
 
 
-def missing(body, files):
-    """What the description still lacks, one line each. Empty when the PR changes no row folder."""
+def missing(body, files, configs=None):
+    """What the PR still lacks, one line each. Empty when it changes no row folder.
+    configs holds the text of each recipe config.yaml the PR adds or changes."""
     if not any(ROW.match(f) for f in files):
         return []
     body = (body or "").replace("\r\n", "\n")
@@ -57,7 +70,7 @@ def missing(body, files):
     if not any(("timit" in ln or "buckeye" in ln) and "test" in ln and "clean" in ln for ln in table):
         out.append(f"The table under \"{SCORES[3:]}\" needs your score on a clean test cell, TIMIT core test or "
                    "Buckeye test, one row with the cell's name and its number.")
-    return out
+    return out + unpinned(configs or {})
 
 
 def comment(items):
@@ -83,8 +96,15 @@ def main(argv):
         return 1 if items else 0
     pr = json.load(open(os.environ["GITHUB_EVENT_PATH"]))["pull_request"]
     repo, n = os.environ["GITHUB_REPOSITORY"], pr["number"]
-    files = _gh(f"repos/{repo}/pulls/{n}/files", "--paginate", "--jq", ".[].filename", must=True).split()
-    items = missing(pr.get("body"), files)
+    changed = _gh(f"repos/{repo}/pulls/{n}/files", "--paginate", "--jq", '.[] | .status + " " + .filename',
+                  must=True).split("\n")
+    files = [x.split(" ", 1)[1] for x in changed if x]
+    head = pr["head"]["repo"]["full_name"], pr["head"]["sha"]
+    configs = {f: _gh(f"repos/{head[0]}/contents/{f}?ref={head[1]}", "-H", "Accept: application/vnd.github.raw",
+                      must=True)   # read as text, never run
+               for st, f in (x.split(" ", 1) for x in changed if x)
+               if st != "removed" and ROW.match(f) and f.endswith("config.yaml")}
+    items = missing(pr.get("body"), files, configs)
     ids = _gh(f"repos/{repo}/issues/{n}/comments", "--paginate", "--jq",
               f'.[] | select(.body | startswith("{MARK}")) | .id', must=True).split()
     if items or ids:   # no comment at all on a PR that never missed anything
