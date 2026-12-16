@@ -15,6 +15,10 @@ be compared only when no such change lies between them.
   missing clean test score, and labels the PR `waiting-on-maker` until nothing
   is missing. The `stale` workflow closes a PR that keeps the label for 21 days.
   Board rules 1.4.0 describe it.
+- **The bot asks for the board's setting by name.** A pull request that brings
+  more than one recipe for a row needs a `Board setting:` line naming one of
+  them, so a ticked box alone no longer passes. The bot's comment says that it
+  blocks the merge.
 - **The bot checks that a recipe pins its Hugging Face model.** A recipe the
   pull request adds or changes that loads a model by its Hugging Face id needs a
   `revision:`, so a rerun loads the same weights. The bot reads each changed

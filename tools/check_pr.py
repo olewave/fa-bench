@@ -30,6 +30,9 @@ SCORES = "## Your scores"
 RULES = "https://github.com/olewave/fa-bench/blob/main/docs/rules/board_rules.md"
 # a Hugging Face id, org/name, as a recipe's model; a local file (one with an extension) is no id
 HF_ID = re.compile(r"""^\s*(?:model|model_id|repo_id|hf_repo)\s*:\s*['"]?([A-Za-z0-9][\w.-]*/[\w.-]+?)['"]?\s*(?:#.*)?$""", re.M)
+# a recipe: the row folder's own config.yaml, or one under exps/<name>/
+RECIPE = re.compile(r"evals/(?:aligners|timestamp_asrs)/([^/]+)/(?:exps/([^/]+)/)?config\.yaml$")
+BOARD = re.compile(r"^\s*Board setting\s*:\s*(.+)$", re.M | re.I)
 FILE = re.compile(r"\.(pt|pth|ckpt|bin|tf|safetensors|onnx|nemo|zip)$")
 
 
@@ -70,14 +73,31 @@ def missing(body, files, configs=None):
     if not any(("timit" in ln or "buckeye" in ln) and "test" in ln and "clean" in ln for ln in table):
         out.append(f"The table under \"{SCORES[3:]}\" needs your score on a clean test cell, TIMIT core test or "
                    "Buckeye test, one row with the cell's name and its number.")
-    return out + unpinned(configs or {})
+    return out + one_setting(body, files) + unpinned(configs or {})
+
+
+def one_setting(body, files):
+    """A row whose PR brings more than one recipe needs a `Board setting:` line naming one of them."""
+    # ponytail: sees only the recipes the PR touches; a new exps/ next to an untouched config.yaml slips by
+    rows = {}
+    for f in files:
+        m = RECIPE.match(f)
+        if m:
+            rows.setdefault(m[1], set()).add(m[2] or m[1])
+    said = [re.findall(r"[\w.-]+", x) for x in BOARD.findall(re.sub(r"<!--.*?-->", "", body, flags=re.S))]
+    return [f"The row `{row}` comes with {len(names)} recipes ({', '.join(f'`{n}`' for n in sorted(names))}). "
+            "Add a line `Board setting: <name>` to the description naming the one for the board, chosen on the "
+            "dev splits." for row, names in sorted(rows.items())
+            if len(names) > 1 and not any(set(w) & names for w in said)]
 
 
 def comment(items):
     if not items:
         return f"{MARK}\nEverything the checklist asks for is in place. Thank you. We rerun the recipe next."
     lines = "\n".join(f"- {x}" for x in items)
-    return (f"{MARK}\nThank you for the pull request. Before we rerun it, the description needs these.\n\n{lines}\n\n"
+    return (f"{MARK}\nThank you for the pull request. **This check blocks the merge until every item below is "
+            f"done.** Ticking a box is not enough where the item asks for content. The bot looks for the content."
+            f"\n\n{lines}\n\n"
             f"Edit the description and this comment updates by itself. The board rules are at {RULES}. "
             f"A pull request labelled `{LABEL}` closes after 21 days without a change.")
 
