@@ -60,6 +60,12 @@ _REGISTRY = {
     # Granite Speech 4.1 2B-plus: a speech LLM that writes each word's end
     # time into its own transcript, one step.
     "granite_speech_plus": "fabench.timestamp_asrs.granite_speech_plus:GraniteSpeechPlus",
+    # Cohere Transcribe 2.0: words from its decoder, times from the CTC and
+    # word boundary heads of the same checkpoint, in one call. The same
+    # checkpoint handed the reference transcript is a track-1 aligner,
+    # cohere_transcribe_fa, from one worker and one venv.
+    "cohere_transcribe": "fabench.timestamp_asrs.cohere_transcribe:CohereTranscribe",
+    "cohere_transcribe_fa": "fabench.aligners.cohere_transcribe_fa:CohereTranscribeFA",
     # COMMERCIAL timestamped ASRs, one step. HTTPS endpoints, no venv and no
     # SDK -- see fabench/timestamp_asrs/cloud/. Their rows are marked
     # `access: commercial` in the recipe because the model behind an endpoint

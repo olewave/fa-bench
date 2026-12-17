@@ -1,0 +1,36 @@
+# Cohere Transcribe 2.0 (2B) in FORCED-ALIGNMENT mode -- audio + reference.
+#
+# The checkpoint's own timing heads place the words it is given: CTC forced
+# alignment on the word timestamp head (80 ms frames), then the word boundary
+# head moves each start and end to the 10 ms spectrogram frame it scores
+# highest near the CTC position. Nothing is decoded, so it is directly
+# comparable with MFA, Olign and Qwen3-FA.
+#
+# Shares one venv and one worker with `cohere_transcribe`
+# (evals/timestamp_asrs/cohere_transcribe/), the same checkpoint decoding its
+# own words. The 0.5B checkpoint is `cohere_transcribe_nano_fa` (exps/nano/).
+# The settings are the ones the official run uses, the model card's defaults;
+# see that recipe's config.yaml.
+#
+# Word level only; absent from phone tables by construction.
+name: cohere_transcribe_fa
+adapter: cohere_transcribe_fa
+enabled: true
+modes: [A]
+granularity: [word]
+emits_confidence: false
+params:
+  venv: ../../timestamp_asrs/cohere_transcribe/venv
+  model: CohereLabs/cohere-transcribe-2.0
+  revision: 48365bd792a8542f8a833ee468c261106a9dc80d
+  device: cuda
+  dtype: bfloat16
+  batch_size: 32
+  language: en
+  transcript_mode: verbatim
+  timestamp_mode: boundary_head
+  timeout_s: null
+  # torch ships its own CUDA libraries; a CUDA compat directory on the path
+  # can shadow the driver's libcuda (as for granite_speech_plus).
+  env:
+    LD_LIBRARY_PATH: null

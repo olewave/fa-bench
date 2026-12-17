@@ -73,7 +73,8 @@ mismatch, since a `.so` is loaded once per process.
 |---|---|
 | bfa, charsiu, maps | `<tool>/repo/env` |
 | mfa | `<tool>/repo/mamba` (micromamba) |
-| crisperwhisper, falcon, fusealign_hub, granite_speech_plus, nemo_fa, nemotron_transcribe, neufa, nyra_fa, parakeet_tdt, pocketsphinx, qwen3_asr, qwen3_fa, rumblex, stable_ts, torchaudio_fa, unity2, whisper3, whisper_ts, whisperx | `<tool>/venv` |
+| cohere_transcribe, crisperwhisper, falcon, fusealign_hub, granite_speech_plus, nemo_fa, nemotron_transcribe, neufa, nyra_fa, parakeet_tdt, pocketsphinx, qwen3_asr, qwen3_fa, rumblex, stable_ts, torchaudio_fa, unity2, whisper3, whisper_ts, whisperx | `<tool>/venv` |
+| cohere_transcribe_nano, cohere_transcribe_fa, cohere_transcribe_nano_fa | share `timestamp_asrs/cohere_transcribe/venv`, the same package |
 | crisperwhisper_fa | shares `timestamp_asrs/crisperwhisper/venv`, the same package |
 | mms_fa, torchaudio_asr | share `aligners/torchaudio_fa/venv`, the same package |
 | whisperx_asr | shares `aligners/whisperx/venv` |
@@ -315,6 +316,7 @@ pass on an environment you built.
 | `unity2` | seamless_communication, MIT | unity2_aligner, MIT, with a tokenizer from facebook/seamless-streaming, CC BY-NC 4.0 | noncommercial tokenizer, and the unit extractor's licence is not stated |
 | `whisperx`, `whisperx_asr` | whisperx, BSD-2-Clause | wav2vec2 960h and faster-whisper large-v3, MIT | none |
 | `granite_speech_plus` | transformers, Apache-2.0 | ibm-granite/granite-speech-4.1-2b-plus, Apache-2.0 | none |
+| `cohere_transcribe`, `cohere_transcribe_nano`, `cohere_transcribe_fa`, `cohere_transcribe_nano_fa` | transformers, Apache-2.0 | CohereLabs/cohere-transcribe-2.0 and CohereLabs/cohere-transcribe-2.0-nano, Apache-2.0 | none |
 | `parakeet_tdt` | NVIDIA NeMo, Apache-2.0 | nvidia/parakeet-tdt-0.6b-v3, CC BY 4.0 | attribution |
 | `nemotron_transcribe` | transformers, Apache-2.0 | nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B, OpenMDW-1.1 | the model card's loop guardrail is Apache-2.0 |
 | `qwen3_asr` | qwen-asr, Apache-2.0 | Qwen/Qwen3-ASR-1.7B, Apache-2.0 | none |
