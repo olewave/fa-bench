@@ -8,10 +8,10 @@ granularity: [word]
 emits_confidence: true
 params:
   venv: ../../venv
-  model: Zyphra/fusealign
-  revision: a4d58de4f0c6aff1e00f36e27bc58c901a39c359
-  checkpoint: fusealign-multilingual-ns4-step60000.safetensors
+  model: Zyphra/zyphra-fusealign-v2
+  revision: 4aec425eaa73a71c431a468bb347fee474509691
+  checkpoint: fusealign-multilingual-v2.safetensors
   device: cuda
-  batch_size: 64        # package default; bf16 batch rounding only (package README: Buckeye mean asymmetric error 27.32 -> 27.36 ms)
+  batch_size: 64        # package default; bf16 batch rounding only (package README: Buckeye mean asymmetric error 23.20 -> 23.15 ms)
   unplaced: drop
   timeout_s: null

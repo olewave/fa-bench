@@ -1,0 +1,58 @@
+# The maker's statement of training and tuning data for one leaderboard row.
+# Copy this file into the row's folder as data_use.yaml, fill in every field,
+# and send it in the pull request that adds or updates the row. The row's folder
+# is evals/aligners/<system>/ on Track 1 or evals/timestamp_asrs/<system>/ on
+# Track 2. docs/rules/data_use.md says what each question means. CI checks the
+# file with tools/check_data_use.py, which you can also run before you push.
+
+system: "FuseAlign"
+version: "fusealign-multilingual-v2 (Zyphra/zyphra-fusealign-v2 @ 4aec425)"
+maker: "Zyphra"
+filled_by: "Sofian Mejjoute (@Ryu1845)"
+date: "2026-12-18"
+
+sources:
+  model_card: "https://huggingface.co/Zyphra/zyphra-fusealign-v2"
+  repo: "https://github.com/Zyphra/fusealign-multilingual"
+  statement: "this file"
+
+datasets:
+  en/timit:
+    train:         {answer: "no", source: model_card, note: "v1 (the multilingual noisy student) was trained on about 25,000 h in 73 languages, v2 fine-tuned on six speakers of the IFA corpus (Dutch). Neither, nor the checkpoints v1 was trained from, saw TIMIT audio. TIMIT's prompt sentences appear only as read by other speakers in a TTS corpus."}
+    dev:           {answer: "no", source: model_card}
+    test_training: {answer: "no", source: model_card}
+    test_tuning:
+      answer: "no"
+      source: statement
+      note: >-
+        Before FA-Bench's dev rule, our internal TIMIT evaluation set was all 6,300 utterances, core test included,
+        and FA-Bench 2.1's test cells were scored for v1 and four candidates of the IFA sweep. To take that out of the
+        choice we chose again, as board rule 7 asks: a rule fixed before any dev score, eligibility on our evaluation
+        sets with the 24 core-test speakers removed, then the highest FA-Bench 2.1 dev headline. It picks the same
+        checkpoint. The pull request reports the sweep. TIMIT results in the model card are evaluation.
+  en/buckeye:
+    train:         {answer: "no", source: model_card, note: "No Buckeye audio in v1's or v2's training data, nor in the checkpoints v1 was trained from."}
+    dev:           {answer: "no", source: model_card}
+    test_training: {answer: "no", source: model_card}
+    test_tuning:
+      answer: "no"
+      source: statement
+      note: >-
+        Before FA-Bench's dev rule, our internal Buckeye evaluation set held speakers s01 to s20, test speakers s04,
+        s05 and s10 included, and FA-Bench 2.1's test cells were scored for v1 and four candidates of the IFA sweep. The
+        choice was made again without them, as for en/timit: eligibility with the 8 test speakers removed, then the
+        FA-Bench 2.1 dev headline. It picks the same checkpoint. Buckeye results in the model card are evaluation.
+
+settings_chosen:
+  - setting: checkpoint (IFA fine-tune and WiSE-FT merge weight)
+    value: "v1 + 0.75 x (IFA fine-tune step 3,000 - v1), v1's presence head"
+    chosen_on: [en/timit/dev, en/buckeye/dev]
+    score: >-
+      FA-Bench 2.1 dev headline (word timestamp F1 at 20 ms, TIMIT dev and Buckeye dev, each clean and the mean of
+      four degradations), among the sweep's checkpoints no worse than v1 on our evaluation sets without FA-Bench test
+      speakers. The task-arithmetic soups of several fine-tunes were left out of the pool after the first dev run.
+    source: statement
+
+statement: >-
+  To the best of my knowledge these answers are true for the version above.
+  I will update this file when a new version changes them.

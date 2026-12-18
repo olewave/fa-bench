@@ -24,13 +24,13 @@ class FuseAlignHub(SubprocessAligner):
     source = "orthographic"
     emits_confidence = True
     granularity = ("word",)
-    default_model = "Zyphra/fusealign"
+    default_model = "Zyphra/zyphra-fusealign-v2"
 
     def _extra_argv(self) -> list[str]:
         """worker.py <jobs> <model> <revision> <checkpoint> <device> <batch_size> <unplaced>."""
         p = self.params
         return [str(p.get("revision", "main")),
-                str(p.get("checkpoint", "fusealign-multilingual-ns4-step60000.safetensors")),
+                str(p.get("checkpoint", "fusealign-multilingual-v2.safetensors")),
                 str(p.get("device", "cuda")),
                 str(p.get("batch_size", 64)),
                 str(p.get("unplaced", "fallback"))]
