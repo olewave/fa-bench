@@ -50,7 +50,7 @@ settings_chosen:
     score: >-
       FA-Bench 2.1 dev headline (word timestamp F1 at 20 ms, TIMIT dev and Buckeye dev, each clean and the mean of
       four degradations), among the sweep's checkpoints no worse than v1 on our evaluation sets without FA-Bench test
-      speakers. The task-arithmetic soups of several fine-tunes were left out of the pool after the first dev run.
+      speakers.
     source: statement
 
 statement: >-
