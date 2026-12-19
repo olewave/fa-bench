@@ -1,0 +1,35 @@
+# The maker's statement of training and tuning data for one leaderboard row.
+# Copied from docs/rules/templates/data_use.yaml. docs/rules/data_use.md says
+# what each question means. CI checks the file with tools/check_data_use.py.
+# It covers both recipes in this folder: nyra_fa and exps/robust (nyra_fa_robust),
+# which run the same model and differ only in the voice isolator in front.
+
+system: "nyra-FA"
+version: "0.3.2"
+maker: "nyra health (nyra labs)"
+filled_by: "Laurin (@LaurinmyReha)"
+date: "2026-12-14"
+
+sources:
+  model_card: "https://huggingface.co/nyralabs/nyra_forced_aligner_multilingual"
+  repo: "https://github.com/nyrahealth/nyra-forced-aligner"
+  issue_3: "https://github.com/nyrahealth/nyra-forced-aligner/issues/3"
+  statement: "this file"
+
+datasets:
+  en/timit:
+    train:         {answer: "yes", source: statement, files: "TIMIT TRAIN folder (FA-Bench train.list)", note: "The English model's training set includes TIMIT TRAIN, as transcribed audio, alongside AMI, ICSI, VCTK, Common Voice, LibriSpeech and other English speech."}
+    dev:           {answer: "no", source: statement}
+    test_training: {answer: "no", source: statement}
+    test_tuning:   {answer: "no", source: statement}
+  en/buckeye:
+    train:         {answer: "no", source: statement, note: "Buckeye is not in the English training set."}
+    dev:           {answer: "no", source: statement}
+    test_training: {answer: "no", source: statement}
+    test_tuning:   {answer: "no", source: "statement"}
+
+settings_chosen: []
+
+statement: >-
+  To the best of my knowledge these answers are true for the version above.
+  I will update this file when a new version changes them.
