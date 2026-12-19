@@ -2,7 +2,8 @@
 
 FuseAlign as Zyphra packages it in
 [`fusealign-multilingual`](https://github.com/Zyphra/fusealign-multilingual):
-the multilingual noisy student, step 60,000. It is not a CTC
+multilingual v2, the multilingual noisy student fine-tuned on hand-segmented
+Dutch and merged back into it. It is not a CTC
 model. A joint audio/text transformer reads the waveform and the UTF-8 bytes of
 the transcript and predicts, per word, a start and an end on a 1 ms grid plus a
 presence probability.
@@ -14,11 +15,15 @@ presence probability.
 ## Licence
 
 The `fusealign-multilingual` package is Apache-2.0. The checkpoint
-[`Zyphra/fusealign`](https://huggingface.co/Zyphra/fusealign) is Apache-2.0,
-including the frozen text encoder of Dia it carries. The model card describes
-the training data, about 25,000 h in 73 languages. None of it, nor the data of
-the checkpoints it was trained from, is TIMIT or Buckeye audio; TIMIT's prompt
-sentences appear only as read by other speakers in a TTS corpus.
+[`Zyphra/zyphra-fusealign-v2`](https://huggingface.co/Zyphra/zyphra-fusealign-v2)
+is Apache-2.0, including the frozen text encoder of Dia it carries. The model
+card describes the training data: the multilingual noisy student, trained on
+about 25,000 h in 73 languages, then fine-tuned on six speakers (3.8 h) of the
+IFA Spoken Language Corpus, hand-segmented Dutch distributed under the GPL, and
+merged back into the noisy student by WiSE-FT. None of this data, nor the data
+of the checkpoints it was trained from, is TIMIT or Buckeye audio; TIMIT's
+prompt sentences appear only as read by other speakers in a TTS corpus.
+`evals/aligners/fusealign_hub/data_use.yaml` is the maker's statement.
 
 ## Requirements
 
@@ -37,9 +42,9 @@ into the Hugging Face cache. The worker then runs offline.
   granularity: [word]
   params:
     venv: venv
-    model: Zyphra/fusealign
-    revision: a4d58de4f0c6aff1e00f36e27bc58c901a39c359
-    checkpoint: fusealign-multilingual-ns4-step60000.safetensors
+    model: Zyphra/zyphra-fusealign-v2
+    revision: 4aec425eaa73a71c431a468bb347fee474509691
+    checkpoint: fusealign-multilingual-v2.safetensors
     device: cuda
     batch_size: 64
     unplaced: fallback

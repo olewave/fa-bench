@@ -5,7 +5,7 @@
 # fusealign_hub (Zyphra's packaged FuseAlign) for FA-Bench -- PRIVATE venv.
 #
 #   https://github.com/Zyphra/fusealign-multilingual
-#   https://huggingface.co/Zyphra/fusealign
+#   https://huggingface.co/Zyphra/zyphra-fusealign-v2
 #
 # The package is installed at a pinned commit and the checkpoint fetched at a
 # pinned revision (the same pins as config.yaml), into the Hugging Face cache the
@@ -17,10 +17,10 @@
 # The import check loads the checkpoint on CPU.
 set -euo pipefail
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-COMMIT=${COMMIT:-fc17172c1424c6f5e8a6a6efba411be126b7320d}
-MODEL=${MODEL:-Zyphra/fusealign}
-REVISION=${REVISION:-a4d58de4f0c6aff1e00f36e27bc58c901a39c359}
-CHECKPOINT=${CHECKPOINT:-fusealign-multilingual-ns4-step60000.safetensors}
+COMMIT=${COMMIT:-3f11097be1323b0432020c754d148212dd9ed2d7}
+MODEL=${MODEL:-Zyphra/zyphra-fusealign-v2}
+REVISION=${REVISION:-4aec425eaa73a71c431a468bb347fee474509691}
+CHECKPOINT=${CHECKPOINT:-fusealign-multilingual-v2.safetensors}
 
 uv venv --clear "$HERE/venv" --python 3.12
 uv pip install --python "$HERE/venv/bin/python" \
