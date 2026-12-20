@@ -1,0 +1,17 @@
+# Fairforth Align v2: a 20M-parameter multilingual CTC aligner over characters, run by the
+# fairforth-align package as a 27 MB int8 ONNX export on CPU.
+# Word tier only. https://huggingface.co/Fairforth/align-20m-v2
+#
+# LICENCE. The fairforth-align package and the Fairforth/align-20m-v2 weights are Apache-2.0.
+#
+# Runs in its own interpreter, built by ./download_and_install.sh.
+name: fairforth_align
+adapter: fairforth_align
+enabled: true
+modes: [A]
+granularity: [word]
+params:
+  venv: venv
+  model: Fairforth/align-20m-v2
+  revision: aeb0ac66ade0cf63d1bb69626f659c6406afd1f5
+  timeout_s: null

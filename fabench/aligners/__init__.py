@@ -96,6 +96,9 @@ _REGISTRY = {
     # FuseAlign as Zyphra packages it (fusealign_hub): per-word start, end and
     # presence from a joint audio/text transformer, word tier only.
     "fusealign_hub": "fabench.aligners.fusealign_hub:FuseAlignHub",
+    # Fairforth Align: a 20M character CTC model, run as int8 ONNX on CPU by
+    # the fairforth-align package. Word tier only.
+    "fairforth_align": "fabench.aligners.fairforth_align:FairforthAlign",
 }
 
 
