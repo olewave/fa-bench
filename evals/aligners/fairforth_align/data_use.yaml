@@ -29,7 +29,12 @@ datasets:
     dev:           {answer: "no", source: model_card, note: "We hold no TIMIT dev audio."}
     test_training: {answer: "no", source: model_card, note: "We hold no TIMIT core test audio."}
     test_tuning:   {answer: "no", source: statement, note: "No score or output on the core test set existed when the release was fixed. TIMIT results on the model card are on the NLTK sample."}
-  en/buckeye: {answer: "no", source: model_card}
+  en/buckeye:
+    answer: "no"
+    source: model_card
+    note: >-
+      No Buckeye audio, text or times went into training or into any choice. The test split was scored once, clean,
+      after the release was fixed, for the pull request that adds this row. Nothing was changed afterwards.
 
 settings_chosen:
   - setting: training targets (how word edges and the gaps between words are written into the per-frame labels, and noise and echo augmentation)
