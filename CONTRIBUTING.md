@@ -62,6 +62,14 @@ Releases up to 1.1.3 were published under PolyForm Noncommercial and are no
 longer distributed. The name FA-Bench stays with Olewave, as the README
 explains.
 
+## Submitting a system
+
+To put an aligner or a speech recognizer on the leaderboard, start with the
+[submission form](https://github.com/olewave/fa-bench/issues/new?template=submit-a-system.yml). It asks what the system
+is, which version to measure and how we can run it. Then open a pull request with the adapter and the recipe. The
+[board rules](docs/rules/board_rules.md) explain how a row goes live. The form is public, so keys and unannounced dates
+go through the [contact form](https://www.olewave.com/en/contact_us/).
+
 ## Contributions
 
 You license your contribution under the Apache License 2.0, the licence of the

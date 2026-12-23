@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Board rules
+    url: https://github.com/olewave/fa-bench/blob/main/docs/rules/board_rules.md
+    about: How a row joins the board, and what every row answers.
+  - name: A model that is not public yet
+    url: https://www.olewave.com/en/contact_us/
+    about: An unreleased model takes the pre-release route, which is private.

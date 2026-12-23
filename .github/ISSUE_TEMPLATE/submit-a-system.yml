@@ -1,0 +1,129 @@
+name: Submit a system
+description: Tell us about an aligner, or a speech recognizer with word timestamps, that you want on the FA-Bench leaderboard.
+title: "[Submission] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for bringing a system to FA-Bench. A row costs nothing.
+
+        **This form is public.** Please keep keys, passwords and unannounced dates out of it, and send those through the [contact form](https://www.olewave.com/en/contact_us/). A model that is not public yet follows the [pre-release rules](https://github.com/olewave/fa-bench/blob/main/docs/rules/prerelease_rules.md) instead.
+
+        **What happens next.** We read the form and reply here. You open a pull request with the adapter and the recipe, and a bot lists anything it still needs. We run the recipe on all 20 cells, and the row goes live when our numbers agree with yours. Please allow two weeks from a complete submission. The [board rules](https://github.com/olewave/fa-bench/blob/main/docs/rules/board_rules.md) explain each step.
+  - type: input
+    id: system_name
+    attributes:
+      label: System name
+      description: The name on the board and in the row's link.
+    validations:
+      required: true
+  - type: input
+    id: maker
+    attributes:
+      label: Maker
+      description: The company, lab or person that makes the system. The board allows each maker two places on a track.
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Website or model page
+      description: Where a reader can learn about the system.
+    validations:
+      required: true
+  - type: dropdown
+    id: track
+    attributes:
+      label: Track
+      description: Track 1 hands an aligner the audio and its transcript. Track 2 hands a recognizer the audio alone and scores the times of the words it gets right.
+      options:
+        - Track 1, forced alignment
+        - Track 2, speech recognition with timestamps
+        - Both
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version to measure
+      description: The model name and version, with the package or API version. We pin it, and the row shows it.
+      placeholder: my-aligner 1.2.0, model revision abc1234
+    validations:
+      required: true
+  - type: dropdown
+    id: delivery
+    attributes:
+      label: How the system runs
+      description: We run every row ourselves, so we need one of these.
+      options:
+        - Open weights and code, on our hardware
+        - A hosted API
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: access
+    attributes:
+      label: How we can run it
+      description: For open weights, give the install command or repository and the model revision. For a hosted API, give the sign-up page and say how you grant test credits. Our rerun covers 20 cells, about 34 hours of audio in about 47,800 requests. Please don't paste a key here.
+    validations:
+      required: true
+  - type: input
+    id: limits
+    attributes:
+      label: Limits we should know
+      description: The longest audio it takes, a rate limit, or hardware it needs. Leave blank if there are none.
+  - type: input
+    id: pull_request
+    attributes:
+      label: Pull request
+      description: The link, if you have opened one. No pull request yet? Submit anyway, and we will follow up here.
+  - type: textarea
+    id: scores
+    attributes:
+      label: Your own scores
+      description: Word timestamp F1 on at least one clean test cell, such as Buckeye test, clean. TIMIT needs an LDC licence, so Buckeye alone is enough. Leave blank if you have not run FA-Bench yet.
+  - type: textarea
+    id: maintainers
+    attributes:
+      label: Who answers for the row
+      description: GitHub handles of the people who will answer questions and fix the adapter. A pull request that waits on its maker for 21 days closes, and it can be reopened.
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: What makes it different
+      description: Two or three sentences in plain words. We may quote them when we announce the row.
+    validations:
+      required: true
+  - type: input
+    id: paper
+    attributes:
+      label: Paper or documentation
+      description: A link. Leave blank if there is none.
+  - type: textarea
+    id: logo
+    attributes:
+      label: Logo
+      description: Drag a square PNG or SVG into this box. Leave blank if you have none.
+  - type: input
+    id: publish_date
+    attributes:
+      label: Earliest publish date
+      description: Leave blank if the row may go live as soon as the two runs agree.
+      placeholder: "2027-01-15"
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: Before you submit
+      options:
+        - label: I have read the [board rules](https://github.com/olewave/fa-bench/blob/main/docs/rules/board_rules.md).
+          required: true
+        - label: The row's `data_use.yaml` will say how the system used TIMIT and Buckeye.
+          required: true
+        - label: Any setting chosen by a score was chosen without FA-Bench's test sets.
+          required: true
+        - label: Nothing in this form is confidential.
+          required: true
