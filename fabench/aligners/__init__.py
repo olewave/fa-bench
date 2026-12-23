@@ -96,6 +96,9 @@ _REGISTRY = {
     # FuseAlign as Zyphra packages it (fusealign_hub): per-word start, end and
     # presence from a joint audio/text transformer, word tier only.
     "fusealign_hub": "fabench.aligners.fusealign_hub:FuseAlignHub",
+    # Ciada: small networks score each sound's edges, dynamic program over the
+    # transcript. CPU, word tier only.
+    "ciada": "fabench.aligners.ciada:Ciada",
 }
 
 
