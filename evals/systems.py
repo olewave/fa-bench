@@ -142,6 +142,7 @@ DISPLAY = {
     "pocketsphinx": "PocketSphinx",
     "nyra_fa": "nyra-FA",
     "fusealign_hub": "FuseAlign",
+    "fairforth_align": "Fairforth Align",
     # Only the shipped configurations are named. Describing an internal variant
     # here would disclose the axes of a system whose design is not published.
     "olign": "Olign 0.9",
@@ -260,6 +261,7 @@ FAMILY = {
     "pocketsphinx": "hmm",       # Sphinx PTM GMM-HMM, no speaker adaptation
     "nyra_fa": "hmm",            # WavLM features under a triphone GMM-HMM
     "fusealign_hub": "attention",  # joint audio/text transformer, start/end per word
+    "fairforth_align": "ctc",    # wav2vec2-style character CTC, Viterbi over the transcript
     "olign": "proprietary",
     "olign_v1": "proprietary",
     "olign_v1_asr": "proprietary",
