@@ -9,6 +9,9 @@ be compared only when no such change lies between them.
 
 ### Added
 
+- **LattifAI Lattice-3 joins as a Track 1 recipe.** `evals/aligners/edgespeak` runs it
+  through EdgeSpeak, LattifAI's closed on-device runtime, word tier. It needs an
+  EdgeSpeak account key, and the audio is aligned on the local machine.
 - **A bot checks outside pull requests that add or update a row.** The
   `pr-checklist` workflow runs `tools/check_pr.py` from `main`, never the
   pull request's code. It keeps one comment that lists unticked boxes and a

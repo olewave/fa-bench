@@ -1,0 +1,27 @@
+system: "LattifAI Lattice-3"
+version: "Lattice-3 in EdgeSpeak runtime 0.8.0, Python client 0.7.10"
+maker: "LattifAI"
+filled_by: "Wei Chu (@weiwchu), Olewave, from LattifAI's public pages, until LattifAI files its own"
+date: "2026-12-24"
+
+# LattifAI's public pages name no training data for Lattice-3. The EdgeSpeak
+# repository says that product source code and build outputs are maintained
+# elsewhere, and the model ships inside the closed runtime. The repository
+# README, the Python client's README and the site's pricing, terms and privacy
+# pages were read on 2026-12-24. So every answer below is "not disclosed".
+sources:
+  repository: "https://github.com/lattifai/EdgeSpeak"
+  site: "https://edgespeak.com"
+  model_hub: "https://huggingface.co/LattifAI/EdgeSpeak"
+
+datasets:
+  en/timit: {answer: "not disclosed"}
+  en/buckeye: {answer: "not disclosed"}
+
+# The recipe runs the product's alignment model at the product's default frame
+# shift. No setting was chosen by a score.
+settings_chosen: []
+
+statement: >-
+  To the best of my knowledge these answers are true for the version above.
+  I will update this file when a new version changes them.
