@@ -46,6 +46,7 @@ _REGISTRY = {
     # Same model, FORCED-ALIGNMENT mode: it ships a native forced_align(),
     # so it is a genuine track-1 aligner, not an ASR in an aligner table.
     "crisperwhisper_fa": "fabench.aligners.crisperwhisper_fa:CrisperWhisperFA",
+    "edgespeak": "fabench.aligners.edgespeak:EdgeSpeak",
     "parakeet_tdt": "fabench.timestamp_asrs.parakeet_tdt:ParakeetTDT",
     # Decodes with a speech LLM, then its own CTC head force-aligns the words.
     "nemotron_transcribe": "fabench.timestamp_asrs.nemotron_transcribe:NemotronTranscribe",
