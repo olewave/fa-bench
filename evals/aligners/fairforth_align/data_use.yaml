@@ -1,0 +1,56 @@
+# The maker's statement of training and tuning data for one leaderboard row.
+# Copy this file into the row's folder as data_use.yaml, fill in every field,
+# and send it in the pull request that adds or updates the row. The row's folder
+# is evals/aligners/<system>/ on Track 1 or evals/timestamp_asrs/<system>/ on
+# Track 2. docs/rules/data_use.md says what each question means. CI checks the
+# file with tools/check_data_use.py, which you can also run before you push.
+
+system: "Fairforth Align"
+version: "align-20m-v2 (Fairforth/align-20m-v2 @ aeb0ac6), fairforth-align 0.2.0"
+maker: "Fairforth"
+filled_by: "Maximilian Kornstein (@maximilian-kornstein)"
+date: "2026-12-20"
+
+sources:
+  model_card: "https://huggingface.co/Fairforth/align-20m-v2"
+  repo: "https://github.com/maximilian-kornstein/fairforth-align"
+  statement: "this file"
+
+datasets:
+  en/timit:
+    train:
+      answer: "no"
+      source: model_card
+      note: >-
+        No TIMIT audio, text or times went into training. v2 was fine-tuned on LibriSpeech (Montreal Forced Aligner
+        word times) and FLEURS, from Fairforth/align-20m, which was distilled on FLEURS alone. The only TIMIT we hold
+        is the public sample that ships with NLTK: 16 train-split speakers, 128 sentences without the SA ones. It was
+        used to choose settings, listed under settings_chosen, and never to train.
+    dev:           {answer: "no", source: model_card, note: "We hold no TIMIT dev audio."}
+    test_training: {answer: "no", source: model_card, note: "We hold no TIMIT core test audio."}
+    test_tuning:   {answer: "no", source: statement, note: "No score or output on the core test set existed when the release was fixed. TIMIT results on the model card are on the NLTK sample."}
+  en/buckeye:
+    answer: "no"
+    source: model_card
+    note: >-
+      No Buckeye audio, text or times went into training or into any choice. The test split was scored once, clean,
+      after the release was fixed, for the pull request that adds this row. Nothing was changed afterwards.
+
+settings_chosen:
+  - setting: training targets (how word edges and the gaps between words are written into the per-frame labels, and noise and echo augmentation)
+    value: "a separator frame at each word end, pause-facing edges moved onto the sound, touching words split 6 ms early, augmentation on"
+    chosen_on: [en/timit/train]
+    score: >-
+      Word timestamp F1 at 20 ms on the 128 NLTK-sample sentences (all train-split speakers), read together with
+      LibriSpeech dev-clean against Montreal Forced Aligner times and DoReCo, which are not FA-Bench data.
+    source: statement
+  - setting: decoder rules of fairforth-align 0.2.0 (silence after a word, snapping an edge that faces a pause onto the sound, when a gap counts as a pause)
+    value: "silence up to 60 ms joins the next word; snap at a 12 dB rise or 16 dB fall; a gap within 20 dB of the speech level is no pause"
+    chosen_on: [en/timit/train]
+    score: >-
+      The same score on the same 128 sentences, with LibriSpeech dev-clean and DoReCo.
+    source: statement
+
+statement: >-
+  To the best of my knowledge these answers are true for the version above.
+  I will update this file when a new version changes them.
