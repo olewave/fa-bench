@@ -29,7 +29,7 @@ the board unranked.
 Each training-data mark on the board links to the row's section of the review page, for example
 `https://olewave.com/en/leaderboard/fa-bench/data-use#montreal-fa`. A board column covers every dataset of the language. It
 reads Partly when one dataset's answer is Yes and another's is No. Otherwise it reads Yes when any dataset's answer is
-Yes, Not disclosed when any is Not disclosed, and No only when all are No. The definitions below and the split lists stay
+Yes, N/A when any is N/A, and No only when all are No. The definitions below and the split lists stay
 here and under `datasets/`, written once.
 
 ## The four questions
@@ -52,7 +52,8 @@ one line, `en/buckeye: {answer: "no", source: model_card}`. A Yes always goes pe
 Each answer is `yes`, `no` or `not disclosed`. On this page and in every statement file, Yes means the split was used.
 
 The board asks each question the other way round, so a clean answer reads Yes there. An answer of `no` shows as a green
-Yes, `yes` as a yellow No and `not disclosed` as an orange Unstated. A column joined to Partly shows as a pale yellow
+Yes, `yes` as a yellow No and `not disclosed` as an orange N/A, which means no answer is available. A column joined to
+Partly shows as a pale yellow
 Partly. A clean answer that rests on the maker's word, with no released training recipe, shows as Yes\*. A missing
 answer gets the stronger mark, so telling us never costs you more than staying silent.
 
@@ -92,10 +93,10 @@ Every review follows these rules, Olign's own included.
   No is taken at its word. The review names who said it and where, so the maker stays accountable for it.
 - **A released training recipe makes a No checkable.** Anyone can rebuild the model and see its data. The board's recipe
   column shows which rows released one.
-- **A corpus named without its part reads Not disclosed.** "Trained on TIMIT" could mean any of its splits.
+- **A corpus named without its part reads N/A.** "Trained on TIMIT" could mean any of its splits.
 - **A score reported after every choice was made is evaluation.** It becomes tuning when the score helped choose a
   setting.
-- **Silence reads Not disclosed.** Most systems never list what they trained on. Not disclosed is a fact about the
+- **Silence reads N/A.** Most systems never list what they trained on. N/A is a fact about the
   sources. It doesn't say the system did anything wrong.
 
 ## How an answer changes
@@ -115,9 +116,9 @@ and `main` only merges when `test` passes.
   for a language covers every dataset the board scores in it. Every answer is one of the three values. Every Yes and No
   names a source, and every Yes names its files. A setting chosen on a test split needs a Yes in that dataset's
   `test_tuning` answer. The statement keeps the template's words.
-- A file filled by the maker answers yes or no. Not disclosed needs a note that names the part whose data the maker
-  can't see, such as another lab's base model. Files Olewave fills from public pages, with Olewave in `filled_by`, may
-  answer Not disclosed without a note.
+- A file filled by the maker answers yes or no. An answer of `not disclosed` needs a note that names the part whose
+  data the maker can't see, such as another lab's base model. Files Olewave fills from public pages, with Olewave in `filled_by`, may
+  answer `not disclosed` without a note.
 - Rows without a maker's statement are listed in the checker's `NO_STATEMENT` set. They are the rows on the board before
   the rule, and rows Olewave adds for makers who file none. Their answers rest on Olewave's review alone. A name leaves
   the list when its maker files `data_use.yaml`.

@@ -33,6 +33,9 @@ be compared only when no such change lies between them.
 
 ### Changed
 
+- **The board shows a `not disclosed` answer as N/A.** It showed Unstated before. N/A means
+  no answer is available, because the maker has not said. A `data_use.yaml` still answers
+  `not disclosed`, and no rule changed. Board rules 1.4.1 and `docs/rules/data_use.md` use the new word.
 - **BFA moves from 2.1.0 to 2.2.0, and its rows move with it.** 2.2.0 adds a
   VAD to the decoder, on by default. It penalises the text's phones on frames
   it calls non-speech, and it extends a phone's end over speech it hears before
