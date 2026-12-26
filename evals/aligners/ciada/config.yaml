@@ -1,0 +1,23 @@
+# Ciada 0.1.0. A small speech model, two small networks that score where each sound
+# starts and ends, and a dynamic program over the transcript. 21 MB of ONNX models,
+# all inside the wheel. Word tier only. https://github.com/moglearn/ciada
+#
+# LICENCE. Package and models are Apache-2.0. The speech model derives from ZIPA small, CC BY 4.0.
+#
+# CPU only. Runs in its own interpreter, built by ./download_and_install.sh, and needs
+# no network afterwards.
+name: ciada
+adapter: ciada
+enabled: true
+modes: [A]
+granularity: [word]
+params:
+  venv: venv
+  threads: 2
+  # Two edge settings, chosen on Buckeye dev and TIMIT train speakers and the same
+  # for every corpus and condition. A first or last word within file_edge seconds of
+  # the end of the file is moved to it, and a word's edge beside a pause moves pause
+  # seconds into the word. Ciada's own default is not to do this.
+  file_edge: 0.1
+  pause: 0.01
+  timeout_s: null

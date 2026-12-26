@@ -1,0 +1,55 @@
+# The maker's statement of training and tuning data. Follows docs/rules/templates/data_use.yaml.
+
+system: "Ciada"
+version: "0.1.0"
+maker: "Moglearn"
+filled_by: "Bill Sun (@kimitonatsu)"
+date: "2026-12-24"
+
+sources:
+  training_data: "https://github.com/moglearn/ciada/blob/main/docs/TRAINING-DATA.md"
+  statement: "this file"
+
+datasets:
+  en/timit:
+    train:         {answer: "no", source: training_data, note: "No TIMIT audio in training. 160 sentences of 16 speakers from TIMIT's TRAIN folder, the sample that NLTK distributes, were used for tuning."}
+    dev:           {answer: "no", source: training_data}
+    test_training: {answer: "no", source: training_data}
+    test_tuning:   {answer: "no", source: statement, note: "We have no TIMIT audio beyond the NLTK sample."}
+  en/buckeye:
+    train:         {answer: "no", source: training_data, note: "No Buckeye audio in training. Train speaker s26 was used for tuning."}
+    dev:           {answer: "no", source: training_data, note: "Used for tuning only."}
+    test_training: {answer: "no", source: training_data}
+    test_tuning:
+      answer: "yes"
+      source: statement
+      files: "130 clips of speaker s25"
+      note: >-
+        Before we knew FA-Bench's split, s25 and s26 were our practice speakers, and scores on them helped choose
+        earlier versions of the model that this one was trained from. The final model and the two edge settings were
+        chosen on dev and train speakers. We also scored five models on all eight test speakers during development,
+        one of them before the edge settings were chosen, and the last two were this model and one close candidate.
+        No choice used those scores, but they were known while the work went on.
+
+settings_chosen:
+  - setting: edge settings
+    value: "file_edge 0.1 s, pause 0.01 s"
+    chosen_on: [en/buckeye/dev, en/timit/train]
+    score: "word timestamp F1 at 20 ms, clean and in four degradations, on 480 Buckeye dev clips and the 160 TIMIT sentences"
+    source: statement
+  - setting: released model
+    value: "one of 20 trained candidates"
+    chosen_on: [en/buckeye/dev, en/timit/train]
+    score: >-
+      the same F1 on the same clips. Two candidates were level (0.778 and 0.779). The one with 0.778 was released,
+      because it made fewer errors reading speech sounds and on an hour-long recording
+    source: statement
+  - setting: earlier model versions
+    value: "networks and training recipe"
+    chosen_on: [en/buckeye/train, en/buckeye/test]
+    score: "share of word edges within 20 ms on speakers s25 (test) and s26 (train), beside practice sets in other languages"
+    source: statement
+
+statement: >-
+  To the best of my knowledge these answers are true for the version above.
+  I will update this file when a new version changes them.

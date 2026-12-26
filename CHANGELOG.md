@@ -27,6 +27,8 @@ be compared only when no such change lies between them.
   Not disclosed without a note naming the part whose data the maker can't see.
   Files Olewave fills from public pages keep Not disclosed.
 
+- **Ciada joins as a Track 1 recipe.** `evals/aligners/ciada` runs Ciada 0.1.0,
+  word tier, on the CPU.
 - **BFA files its maker's statement.** `evals/aligners/bfa/data_use.yaml`
   answers the training-data questions for 2.2.0, and `bfa` leaves the
   checker's `NO_STATEMENT` list.
