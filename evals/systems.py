@@ -143,6 +143,7 @@ DISPLAY = {
     "nyra_fa": "nyra-FA",
     "fusealign_hub": "FuseAlign",
     "fairforth_align": "Fairforth Align",
+    "edgespeak": "LattifAI Lattice-3",
     # Only the shipped configurations are named. Describing an internal variant
     # here would disclose the axes of a system whose design is not published.
     "olign": "Olign 0.9",
@@ -266,6 +267,7 @@ FAMILY = {
     "olign_v1": "proprietary",
     "olign_v1_asr": "proprietary",
     "quebec": "proprietary",
+    "edgespeak": "proprietary",  # LattifAI's closed runtime, model internals not published
 }
 
 

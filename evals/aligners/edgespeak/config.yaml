@@ -1,0 +1,23 @@
+# LattifAI Lattice-3 through EdgeSpeak 0.8.0, LattifAI's closed on-device runtime.
+# Word tier only. https://github.com/lattifai/EdgeSpeak
+#
+# The venv holds the Python client (./download_and_install.sh). On first use the
+# client installs the runtime under ~/.edgespeak/sdk and starts it on this machine.
+# The runtime needs EDGESPEAK_API_KEY in the environment (put it in .fabench.env),
+# checks it online and counts the audio against the account's allowance.
+#
+# Nothing here was chosen by a score. The model is the product's alignment model
+# for new installs, and frame_shift_sec is the product's default, written out so
+# a later runtime cannot change it silently.
+name: edgespeak
+adapter: edgespeak
+access: commercial
+enabled: true
+modes: [A]
+granularity: [word]
+params:
+  venv: venv
+  model: EdgeSpeak/Lattice-3
+  device: cpu
+  frame_shift_sec: 0.02
+  timeout_s: null
