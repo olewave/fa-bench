@@ -1,0 +1,11 @@
+name: spx_pro
+adapter: spx_pro
+enabled: true
+modes: [A]
+granularity: [word]
+emits_confidence: false
+params:
+  venv: venv
+  model: repo
+  device: auto
+  timeout_s: null
