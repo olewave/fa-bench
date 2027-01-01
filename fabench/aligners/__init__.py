@@ -99,6 +99,9 @@ _REGISTRY = {
     # Fairforth Align: a 20M character CTC model, run as int8 ONNX on CPU by
     # the fairforth-align package. Word tier only.
     "fairforth_align": "fabench.aligners.fairforth_align:FairforthAlign",
+    # Ciada: small networks score each sound's edges, dynamic program over the
+    # transcript. CPU, word tier only.
+    "ciada": "fabench.aligners.ciada:Ciada",
 }
 
 

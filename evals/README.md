@@ -73,7 +73,7 @@ mismatch, since a `.so` is loaded once per process.
 |---|---|
 | bfa, charsiu, maps | `<tool>/repo/env` |
 | mfa | `<tool>/repo/mamba` (micromamba) |
-| cohere_transcribe, crisperwhisper, fairforth_align, falcon, fusealign_hub, granite_speech_plus, nemo_fa, nemotron_transcribe, neufa, nyra_fa, parakeet_tdt, pocketsphinx, qwen3_asr, qwen3_fa, rumblex, stable_ts, torchaudio_fa, unity2, whisper3, whisper_ts, whisperx | `<tool>/venv` |
+| ciada, cohere_transcribe, crisperwhisper, fairforth_align, falcon, fusealign_hub, granite_speech_plus, nemo_fa, nemotron_transcribe, neufa, nyra_fa, parakeet_tdt, pocketsphinx, qwen3_asr, qwen3_fa, rumblex, stable_ts, torchaudio_fa, unity2, whisper3, whisper_ts, whisperx | `<tool>/venv` |
 | cohere_transcribe_nano, cohere_transcribe_fa, cohere_transcribe_nano_fa | share `timestamp_asrs/cohere_transcribe/venv`, the same package |
 | crisperwhisper_fa | shares `timestamp_asrs/crisperwhisper/venv`, the same package |
 | mms_fa, torchaudio_asr | share `aligners/torchaudio_fa/venv`, the same package |
@@ -299,6 +299,7 @@ pass on an environment you built.
 |---|---|---|---|
 | `bfa` | bournemouth-forced-aligner, GPL-3.0 | Tabahi/CUPE-2i, GPL-3.0 | uses phonemizer and espeak-ng, GPL-3.0 or later |
 | `charsiu` | lingjzhu/charsiu, MIT | charsiu/en_w2v2_fc_10ms | the model card states no licence |
+| `ciada` | ciada, Apache-2.0 | inside the package, Apache-2.0, derived from ZIPA small, CC BY 4.0 | trained on no TIMIT or Buckeye audio |
 | `crisperwhisper`, `crisperwhisper_fa` | crisperwhisper, MIT | nyrahealth/CrisperWhisper, CC BY-NC 4.0 | noncommercial weights |
 | `fairforth_align` | fairforth-align, Apache-2.0 | Fairforth/align-20m-v2, Apache-2.0 | trained on no TIMIT or Buckeye audio; runs on CPU |
 | `falcon` | MLSpeech/FALCON, MIT | MLSpeech/FALCON-weights, MIT | trained on TIMIT and Buckeye |

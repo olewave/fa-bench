@@ -1,0 +1,10 @@
+cffi==2.1.1
+ciada==0.1.0
+flatbuffers==26.12.11
+numpy==2.5.5
+onnxruntime==1.32.0
+packaging==26.4
+protobuf==7.37.1
+pycparser==3.12
+soundfile==0.14.0
+typing-extensions==4.16.0
