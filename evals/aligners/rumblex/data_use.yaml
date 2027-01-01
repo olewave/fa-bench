@@ -1,0 +1,52 @@
+# The maker's statement of training and tuning data for one leaderboard row.
+# Copy this file into the row's folder as data_use.yaml, fill in every field,
+# and send it in the pull request that adds or updates the row. The row's folder
+# is evals/aligners/<system>/ on Track 1 or evals/timestamp_asrs/<system>/ on
+# Track 2. docs/rules/data_use.md says what each question means. CI checks the
+# file with tools/check_data_use.py, which you can also run before you push.
+
+system: "rumblex"
+version: "0.6.0"
+maker: "Edward Glockner (rumblex); Reson8 (the Rumble-2-Flash model it runs)"
+filled_by: "Edward Glockner (@EdwardGlockner)"
+date: "2026-12-08"
+
+# Every public source the answers rely on, under a short name of your choice.
+# Write "this file" when no public source exists yet.
+sources:
+  model_card: "https://huggingface.co/Reson8/Rumble-2-Flash"
+  boundary_head: "https://github.com/EdwardGlockner/rumblex/blob/main/docs/boundary_head.md"
+  fabench_eval: "https://github.com/EdwardGlockner/rumblex/blob/main/docs/fabench_eval.md"
+
+# rumblex trains no acoustic model. It aligns the reference words with the CTC head of
+# Reson8/Rumble-2-Flash (revision 95bd5f9), whose model card does not list its training data,
+# so every answer below is "not disclosed". The parts rumblex adds saw neither corpus:
+# - The boundary head (a ridge regression on encoder states) was fitted on LibriSpeech
+#   train_clean_360 and train_other_500 against Montreal Forced Aligner times, and its two
+#   settings were chosen on LibriSpeech dev_clean (source: boundary_head).
+# - No TIMIT audio, labels or scores were used anywhere in rumblex.
+# - Buckeye dev and test were scored with FA-Bench after each aligner version was fixed, and
+#   both are reported (source: fabench_eval). No setting was chosen from those scores.
+datasets:
+  en/timit:
+    train:         {answer: "not disclosed", source: model_card}
+    dev:           {answer: "not disclosed", source: model_card}
+    test_training: {answer: "not disclosed", source: model_card}
+    test_tuning:   {answer: "not disclosed", source: model_card,
+                    note: "rumblex itself used no TIMIT score; the base model's tuning is not disclosed"}
+  en/buckeye:
+    train:         {answer: "not disclosed", source: model_card}
+    dev:           {answer: "not disclosed", source: model_card}
+    test_training: {answer: "not disclosed", source: model_card}
+    test_tuning:   {answer: "not disclosed", source: model_card,
+                    note: "rumblex reports Buckeye dev and test as evaluation only (fabench_eval); the base model's tuning is not disclosed"}
+
+# Every setting chosen by a score, with the data the score came from. Keep the
+# list empty when no setting was chosen that way. For example,
+#   - {setting: beam width, value: "10", chosen_on: [en/timit/dev, en/buckeye/dev],
+#      score: word boundary F1 at 20 ms, source: model_card}
+settings_chosen: []
+
+statement: >-
+  To the best of my knowledge these answers are true for the version above.
+  I will update this file when a new version changes them.

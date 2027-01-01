@@ -23,6 +23,7 @@ that load every time.
 from __future__ import annotations
 
 import json
+import os
 import sys
 
 import numpy as np
@@ -40,9 +41,17 @@ def load_audio(path: str) -> tuple[np.ndarray, int]:
 def main(argv: list[str]) -> int:
     jobs_path, model_id = argv[0], argv[1]
     device = argv[2] if len(argv) > 2 else "cuda"
+    revision = argv[3] if len(argv) > 3 else None
 
     import rumblex
     import torch
+
+    # rumblex takes a repo id or a local folder and has no revision argument,
+    # so a pinned commit is resolved to its snapshot folder here. That folder
+    # holds ctc/ as well, and with HF_HUB_OFFLINE=1 it comes from the cache.
+    if revision and not os.path.isdir(model_id):
+        from huggingface_hub import snapshot_download
+        model_id = snapshot_download(model_id, revision=revision)
 
     # startswith, as in the other workers: the cell runners pass "cuda:0".
     device = device if (device.startswith("cuda")

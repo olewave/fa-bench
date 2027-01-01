@@ -20,6 +20,9 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 MODEL=${MODEL:-Reson8/Rumble-2-Flash}
+# MODEL COMMIT PINNED, the one the published row was measured on. Keep it equal
+# to params.revision in config.yaml. Bump deliberately + re-run the sweep.
+REVISION=${REVISION:-95bd5f9133a2398e5e48a98c089fe48e122bde97}
 
 # Re-runnable: reuse a venv that already has an interpreter.
 [ -x "$HERE/venv/bin/python" ] || uv venv "$HERE/venv" --python 3.12
@@ -36,11 +39,17 @@ uv pip install --python "$HERE/venv/bin/python" rumblex==0.6.0
 # uv venvs have no pip of their own; ask uv, not the venv.
 uv pip freeze --python "$HERE/venv/bin/python" > "$HERE/requirements.lock"
 
+# The whole snapshot, not only what load_model reads: rumblex fetches
+# ctc/ctc_head.safetensors on the first align, which an offline sweep cannot do.
 "$HERE/venv/bin/python" - <<PY
 import torch
 import rumblex
+from huggingface_hub import snapshot_download
+from rumblex.aligner import CTCHead
 print("rumblex", rumblex.__version__, "| torch", torch.__version__, "cuda", torch.cuda.is_available())
-print("fetching $MODEL ...")
-rumblex.load_model("$MODEL", device="cpu")
+print("fetching $MODEL at $REVISION ...")
+path = snapshot_download("$MODEL", revision="$REVISION")
+rumblex.load_model(path, device="cpu")
+CTCHead.from_pretrained(path)
 print("rumblex ok")
 PY

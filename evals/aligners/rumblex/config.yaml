@@ -14,4 +14,8 @@ emits_confidence: true
 params:
   venv: venv
   model: Reson8/Rumble-2-Flash
+  # The model commit the published row was measured on. rumblex has no
+  # revision argument, so the worker resolves this snapshot itself. Keep it
+  # equal to REVISION in download_and_install.sh, and re-run the sweep on a bump.
+  revision: 95bd5f9133a2398e5e48a98c089fe48e122bde97
   device: cuda
