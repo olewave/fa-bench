@@ -21,6 +21,7 @@ _REGISTRY = {
     # Qwen3-ForcedAligner-0.6B: a real forced aligner (audio + reference
     # transcript -> word times), NOT the Qwen3-ASR model of a similar name.
     "qwen3_fa": "fabench.aligners.qwen3_fa:Qwen3FA",
+    "spx_pro": "fabench.aligners.spx_pro.adapter:SPXPro",
     # stable-ts: Whisper with stabilised timestamps, driven through its
     # align() API on the reference transcript -- track 1, word tier only.
     "stable_ts": "fabench.aligners.stable_ts:StableTS",

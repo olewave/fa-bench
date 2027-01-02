@@ -1,0 +1,85 @@
+system: "SPX Aligner"
+version: "0.1.0rc2"
+maker: "SurdAI"
+filled_by: "SurdAI (@Surd-AI)"
+date: "2027-01-02"
+
+sources:
+  model_card: "https://huggingface.co/SurdAI/spx-aligner/blob/bb4dfd700b6d6520f26ac65ab5d22ab8c1336249/README.md"
+  earlier_card: "https://huggingface.co/SurdAI/spx-aligner/blob/2d9afd9153b9978dc7bdf35e394658b730c42a05/README.md"
+  maker: "this file"
+
+datasets:
+  en/timit:
+    train:
+      answer: "yes"
+      source: maker
+      files: "2,900 non-SA utterances from 363 speakers in train.list"
+    dev: {answer: "no", source: maker, note: "SPX training manifests only. Third-party pretraining was not independently verified."}
+    test_training: {answer: "no", source: maker, note: "Same scope as dev."}
+    test_tuning:
+      answer: "yes"
+      source: maker
+      files: "All 192 utterances in core_test.list and audio derived from them."
+      note: >-
+        On 2026-12-16, our internal selection pool included these utterances
+        and two augmented versions of each. We also compared model revisions
+        on the clean utterances and 768 separate variants with reverb, noise,
+        music or babble. Our December 30 evaluation used an already released model.
+        The earlier development runs informed selection.
+  en/buckeye:
+    train:
+      answer: "yes"
+      source: maker
+      files: "29 tracks from s24, s27, s29, s30 and s38 in train.list (3,431 clips and 1,486 conversation windows)"
+    dev: {answer: "no", source: maker, note: "SPX training manifests only. Third-party pretraining was not independently verified."}
+    test_training: {answer: "no", source: maker, note: "Same scope as dev."}
+    test_tuning:
+      answer: "yes"
+      source: maker
+      files: >-
+        123 clips from s0501a, s0501b, s0502a, s0502b, s0503a, s0503b and s0504a,
+        plus 96 clips from s04 (19), s10 (22), s23 (9), s25 (17), s31 (12)
+        and s34 (17), and augmentations of those clips.
+      note: >-
+        These clips contributed to pooled selection scores on 2026-12-16.
+        We used different segment boundaries from FA-Bench. The 96 clips
+        came from our 4,379-clip reconstruction. The s05 clips were separate
+        from that reconstruction and contributed to the same selection pool.
+
+settings_chosen:
+  - setting: "Short English speech denoiser and filtering rule"
+    value: "mimic_4_full (epoch 4, scale 1.0, threshold 0.62)"
+    chosen_on: [en/timit/test, en/buckeye/test]
+    score: >-
+      On 2026-12-16 we compared the parent and 20 configurations on 530
+      English clips and two augmented versions of the same pool. We screened
+      in Fast and compared the parent and five finalists in Fast and Pro
+      using 20 ms F1, 80 ms hit rate, errors over one second, drift and MAE.
+      On 2027-01-01 we compared all 21 options in three modes on the two
+      clean official dev splits. By equal-mean 20 ms F1, student_2_full Pro
+      scored 84.95602% and the released mimic_4_full Pro scored 84.95392%.
+      We kept the released weights. This F1 comparison did not reproduce
+      the full set of criteria used in December.
+    source: maker
+  - setting: "Additional English boundary correction"
+    value: "Off (retained the parent)"
+    chosen_on: [en/timit/test, en/buckeye/test]
+    score: >-
+      We used the same three internal panels to compare four families,
+      two training durations and three rules across two seeds. None of
+      the 24 combinations met all the 20 ms F1, 80 ms hit rate, long
+      error and drift requirements across seeds.
+    source: maker
+  - setting: "quality"
+    value: "pro"
+    chosen_on: [en/timit/dev, en/buckeye/dev]
+    score: >-
+      With the released weights, mean word timestamp F1 at 20 ms across
+      the two clean dev splits, weighted equally, was 84.623% for Fast,
+      84.885% for Balanced and 84.954% for Pro.
+    source: maker
+
+statement: >-
+  To the best of my knowledge these answers are true for the version above.
+  I will update this file when a new version changes them.
